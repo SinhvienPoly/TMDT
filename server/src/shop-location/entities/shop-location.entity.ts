@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import {
   Entity,
   PrimaryGeneratedColumn,
@@ -32,9 +33,17 @@ export class ShopLocation {
   @Column({ type: 'varchar', length: 50, unique: true, comment: 'Mã cửa hàng' })
   code!: string;
 
+  @ApiPropertyOptional({
+    enum: ShopType,
+    enumName: 'ShopType', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: ShopType, default: ShopType.BRANCH })
   type!: ShopType;
 
+  @ApiPropertyOptional({
+    enum: ShopStatus,
+    enumName: 'ShopStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: ShopStatus, default: ShopStatus.ACTIVE })
   status!: ShopStatus;
 

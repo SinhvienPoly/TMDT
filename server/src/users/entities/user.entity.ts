@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { Exclude } from 'class-transformer';
 import {
   Entity,
@@ -7,19 +8,15 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Role } from 'common/enums/role.enum';
-import { ApiProperty } from '@nestjs/swagger';
 
 @Entity()
 export class User {
-  @ApiProperty()
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @ApiProperty()
   @Column({ nullable: true, unique: true })
   username!: string;
 
-  @ApiProperty()
   @Column({ unique: true })
   email!: string;
 
@@ -27,19 +24,19 @@ export class User {
   @Column()
   password!: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional({
+    enum: Role,
+    enumName: 'Role', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: Role, array: true, default: [Role.USER] })
   roles!: Role[];
 
-  @ApiProperty()
   @Column({ default: false })
   isAdmin!: boolean;
 
-  @ApiProperty()
   @CreateDateColumn()
   createdAt!: Date;
 
-  @ApiProperty()
   @UpdateDateColumn()
   updatedAt!: Date;
 }

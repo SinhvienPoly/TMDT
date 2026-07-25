@@ -11,10 +11,8 @@ import {
   HttpCode,
   HttpStatus,
 } from '@nestjs/common';
-import { ApiQuery } from '@nestjs/swagger';
 import { ProductsService, type ProductFilter } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
-import { ProductStatus } from './entities/product.entity';
 import { Public } from 'common/decorators/public.decorator';
 
 @Controller('api/products')
@@ -28,32 +26,6 @@ export class ProductsController {
   }
 
   @Get()
-  @ApiQuery({ name: 'page', required: false, type: Number, example: 1 })
-  @ApiQuery({ name: 'limit', required: false, type: Number, example: 20 })
-  @ApiQuery({ name: 'search', required: false, type: String })
-  @ApiQuery({ name: 'status', required: false, enum: ProductStatus })
-  @ApiQuery({ name: 'categoryId', required: false, type: Number })
-  @ApiQuery({ name: 'shopLocationId', required: false, type: Number })
-  @ApiQuery({ name: 'brand', required: false, type: String })
-  @ApiQuery({
-    name: 'minPrice',
-    required: false,
-    type: Number,
-    description: 'VNĐ',
-  })
-  @ApiQuery({
-    name: 'maxPrice',
-    required: false,
-    type: Number,
-    description: 'VNĐ',
-  })
-  @ApiQuery({ name: 'isFeatured', required: false, type: Boolean })
-  @ApiQuery({
-    name: 'sortBy',
-    required: false,
-    enum: ['price', 'createdAt', 'soldCount', 'averageRating', 'viewCount'],
-  })
-  @ApiQuery({ name: 'sortOrder', required: false, enum: ['ASC', 'DESC'] })
   @Public()
   async findAll(@Query() query: ProductFilter) {
     const result = await this.productsService.findAll(query);
@@ -61,7 +33,6 @@ export class ProductsController {
   }
 
   @Get('featured')
-  @ApiQuery({ name: 'limit', required: false, type: Number, example: 10 })
   async getFeatured(@Query('limit') limit?: number) {
     const data = await this.productsService.getFeatured(limit);
     return { success: true, data };

@@ -17,6 +17,7 @@ import {
 import { Type } from 'class-transformer';
 
 import { ProductStatus, ProductCondition } from '../entities/product.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateProductVariantDto {
   @IsOptional()
@@ -104,10 +105,18 @@ export class CreateProductDto {
   @IsString()
   origin?: string;
 
+  @ApiPropertyOptional({
+    enum: ProductStatus,
+    enumName: 'ProductStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @IsOptional()
   @IsEnum(ProductStatus)
   status?: ProductStatus;
 
+  @ApiPropertyOptional({
+    enum: ProductCondition,
+    enumName: 'ProductCondition', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @IsOptional()
   @IsEnum(ProductCondition)
   condition?: ProductCondition;

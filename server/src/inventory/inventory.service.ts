@@ -9,15 +9,15 @@ import {
 } from './dto/inventory-transaction.entity';
 
 /** Các loại giao dịch XUẤT hàng (quantity sẽ được lưu âm) */
-const OUTBOUND_TYPES = new Set([
-  TransactionType.SALE_OUT,
-  TransactionType.RETURN_OUT,
-  TransactionType.TRANSFER_OUT,
-  TransactionType.ADJUSTMENT_OUT,
-  TransactionType.DAMAGE_OUT,
-  TransactionType.SAMPLE_OUT,
-  TransactionType.RESERVE,
-]);
+// const OUTBOUND_TYPES = new Set([
+//   TransactionType.SALE_OUT,
+//   TransactionType.RETURN_OUT,
+//   TransactionType.TRANSFER_OUT,
+//   TransactionType.ADJUSTMENT_OUT,
+//   TransactionType.DAMAGE_OUT,
+//   TransactionType.SAMPLE_OUT,
+//   TransactionType.RESERVE,
+// ]);
 
 @Injectable()
 export class InventoryService {
@@ -28,6 +28,62 @@ export class InventoryService {
     @Inject(INVENTORY_STOCK_REPOSITORY)
     private stockRepo: Repository<InventoryStock>,
   ) {}
+
+  // ════════════════════════════════════════════════════════════════════════════
+  // QUERY & BÁO CÁO
+  // ════════════════════════════════════════════════════════════════════════════
+
+  /**
+   * Lấy tồn kho hiện tại của sản phẩm
+   */
+  async getStock(productId: number, shopLocationId?: number) {
+    const where = { productId, shopLocationId };
+    if (shopLocationId) where.shopLocationId = shopLocationId;
+
+    const stocks = await this.stockRepo.find({
+      where,
+      relations: ['shopLocation', 'variant'],
+      order: { shopLocationId: 'ASC' },
+    });
+
+    return stocks.map((s) => ({
+      ...s,
+      quantityAvailable: s.quantityAvailable,
+      totalInventoryValueFormatted: this.formatVND(s.totalInventoryValue),
+      averageCostPriceFormatted: this.formatVND(s.averageCostPrice),
+    }));
+  }
+
+  /**
+   * Báo cáo tồn kho thấp
+   */
+  async getLowStockReport(shopLocationId?: number) {
+    const qb = this.stockRepo
+      .createQueryBuilder('stock')
+      .leftJoinAndSelect('stock.product', 'product')
+      .leftJoinAndSelect('stock.variant', 'variant')
+      .leftJoinAndSelect('stock.shopLocation', 'shop')
+      .where('stock.isLowStock = true OR stock.isOutOfStock = true')
+      .orderBy('stock.quantityOnHand', 'ASC');
+
+    if (shopLocationId) {
+      qb.andWhere('stock.shopLocationId = :shopLocationId', { shopLocationId });
+    }
+
+    const stocks = await qb.getMany();
+    return stocks.map((s) => ({
+      productId: s.productId,
+      productName: s.product?.name,
+      variantId: s.variantId,
+      variantName: s.variant?.displayName,
+      shopName: s.shopLocation?.name,
+      quantityOnHand: s.quantityOnHand,
+      quantityAvailable: s.quantityAvailable,
+      quantityReserved: s.quantityReserved,
+      lowStockThreshold: s.lowStockThreshold,
+      status: s.isOutOfStock ? '🔴 Hết hàng' : '🟡 Sắp hết',
+    }));
+  }
 
   // ════════════════════════════════════════════════════════════════════════════
   // PRIVATE HELPERS

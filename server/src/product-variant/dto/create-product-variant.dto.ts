@@ -14,6 +14,7 @@ import {
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { PartialType } from '@nestjs/mapped-types';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum VariantSortBy {
   SORT_ORDER = 'sortOrder',
@@ -195,6 +196,10 @@ export class VariantQueryDto {
   @IsBoolean()
   inStock?: boolean;
 
+  @ApiPropertyOptional({
+    enum: VariantSortBy,
+    enumName: 'VariantSortBy', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @IsOptional()
   @IsEnum(VariantSortBy)
   sortBy?: VariantSortBy;
