@@ -1,5 +1,7 @@
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { NestFactory, Reflector } from '@nestjs/core';
+import * as fs from 'fs';
+import * as path from 'path';
 
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module';
@@ -28,6 +30,18 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
+
+  // Xuất folder api qua file .json
+
+  // 2. Ghi file swagger.json ra thư mục gốc dự án khi app khởi động
+  if (process.env.NODE_ENV !== 'production') {
+    fs.writeFileSync(
+      path.resolve(process.cwd(), 'swagger.json'),
+      JSON.stringify(document, null, 2),
+    );
+  }
+
+  // 3. Chạy openapi-typescript
 
   await app.listen(process.env.PORT ?? 8080);
   console.log(`🚀 Server chạy tại: http://localhost:${process.env.PORT}/api`);
