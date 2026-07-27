@@ -613,6 +613,304 @@ export interface paths {
         patch: operations["ShopLocationController_update"];
         trace?: never;
     };
+    "/api/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * GET /api/orders
+         *     Lấy danh sách đơn hàng
+         *
+         *     Query: status, customerId, shopLocationId, channel, search,
+         *            fromDate, toDate, minAmount, maxAmount,
+         *            sortBy, sortOrder, page, limit
+         */
+        get: operations["OrderController_findAll"];
+        put?: never;
+        /**
+         * POST /api/orders
+         *     Tạo đơn hàng mới
+         *
+         *     {
+         *       "customerName": "Nguyễn Văn A",
+         *       "customerPhone": "0912345678",
+         *       "channel": "website",
+         *       "shopLocationId": 1,
+         *       "paymentMethod": "cod",
+         *       "items": [
+         *         { "productId": 1, "variantId": 2, "quantity": 2 },
+         *         { "productId": 3, "quantity": 1, "discountAmount": 10000 }
+         *       ],
+         *       "shippingAddress": {
+         *         "recipientName": "Nguyễn Văn A",
+         *         "recipientPhone": "0912345678",
+         *         "fullAddress": "123 Phố Huế, Hai Bà Trưng, Hà Nội",
+         *         "city": "Hà Nội"
+         *       },
+         *       "customerNote": "Giao giờ hành chính"
+         *     }
+         */
+        post: operations["OrderController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/orders/stats?shopLocationId=1 */
+        get: operations["OrderController_getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/code/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/orders/code/:code */
+        get: operations["OrderController_findByCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/orders/:id */
+        get: operations["OrderController_findOne"];
+        /**
+         * PUT /api/orders/:id
+         *     Cập nhật ghi chú, nhân viên phụ trách
+         */
+        put: operations["OrderController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/status-history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/orders/:id/status-history */
+        get: operations["OrderController_getStatusHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/orders/:id/payments */
+        get: operations["OrderController_getPayments"];
+        put?: never;
+        /**
+         * POST /api/orders/:id/payments
+         *     Ghi nhận thanh toán
+         *
+         *     {
+         *       "method": "bank_transfer",
+         *       "amount": 350000,
+         *       "transactionRef": "FT25115123456",
+         *       "bankCode": "VCB",
+         *       "note": "CK qua MBBank"
+         *     }
+         */
+        post: operations["OrderController_addPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orders/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/status
+         *     Thay đổi trạng thái đơn hàng thủ công
+         *
+         *     { "status": "confirmed", "reason": "Đã kiểm tra và xác nhận", "createdBy": 5 }
+         */
+        patch: operations["OrderController_changeStatus"];
+        trace?: never;
+    };
+    "/api/orders/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/confirm
+         *     Xác nhận đơn hàng (shortcut)
+         */
+        patch: operations["OrderController_confirm"];
+        trace?: never;
+    };
+    "/api/orders/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/cancel
+         *     Huỷ đơn hàng
+         *
+         *     { "reason": "Khách hàng yêu cầu huỷ", "createdBy": 1 }
+         */
+        patch: operations["OrderController_cancel"];
+        trace?: never;
+    };
+    "/api/orders/{id}/ship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/ship
+         *     Giao cho đơn vị vận chuyển
+         *
+         *     { "trackingCode": "GHN123456789", "staffId": 2 }
+         */
+        patch: operations["OrderController_markShipped"];
+        trace?: never;
+    };
+    "/api/orders/{id}/deliver": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/deliver
+         *     Xác nhận giao thành công
+         */
+        patch: operations["OrderController_markDelivered"];
+        trace?: never;
+    };
+    "/api/orders/{id}/delivery-failed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/orders/:id/delivery-failed
+         *     Giao hàng thất bại
+         *
+         *     { "reason": "Không liên lạc được khách" }
+         */
+        patch: operations["OrderController_markDeliveryFailed"];
+        trace?: never;
+    };
+    "/api/orders/{id}/shipping": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * PUT /api/orders/:id/shipping
+         *     Cập nhật thông tin vận chuyển
+         *
+         *     { "trackingCode": "VTP123", "trackingUrl": "https://...", "estimatedDeliveryAt": "2025-05-01T12:00:00Z" }
+         */
+        put: operations["OrderController_updateShipping"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -812,7 +1110,7 @@ export interface components {
             viewCount: number;
             categoryId: number;
             category: components["schemas"]["Category"];
-            shopLocationId: number;
+            shopLocationId?: number;
             variants: components["schemas"]["ProductVariant"][];
             images?: components["schemas"]["ProductImage"][];
             /** Format: date-time */
@@ -932,6 +1230,75 @@ export interface components {
         UpdateProductImageDto: Record<string, never>;
         CreateShopLocationDto: Record<string, never>;
         UpdateShopLocationDto: Record<string, never>;
+        CreateOrderItemDto: {
+            productId: number;
+            variantId?: number;
+            quantity: number;
+            discountAmount?: number;
+            note?: string;
+        };
+        ShippingAddressDto: {
+            recipientName: string;
+            recipientPhone: string;
+            fullAddress: string;
+            ward?: string;
+            district?: string;
+            city: string;
+            latitude?: number;
+            longitude?: number;
+        };
+        CreateOrderDto: {
+            customerId?: number;
+            customerName: string;
+            customerPhone: string;
+            /** Format: email */
+            customerEmail?: string;
+            /** @enum {string} */
+            channel?: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";
+            shopLocationId?: number;
+            items: components["schemas"]["CreateOrderItemDto"][];
+            shippingAddress: components["schemas"]["ShippingAddressDto"];
+            /** @enum {string} */
+            paymentMethod: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+            couponCode?: string;
+            discountAmount?: number;
+            customerNote?: string;
+            internalNote?: string;
+            assignedTo?: number;
+        };
+        UpdateOrderDto: {
+            customerNote?: string;
+            internalNote?: string;
+            assignedTo?: number;
+            shopLocationId?: number;
+        };
+        ChangeOrderStatusDto: {
+            /** @enum {string} */
+            status: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+            reason?: string;
+            createdBy?: number;
+            createdByName?: string;
+        };
+        CancelOrderDto: {
+            reason: string;
+            createdBy?: number;
+        };
+        AddPaymentDto: {
+            /** @enum {string} */
+            method: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+            amount: number;
+            transactionRef?: string;
+            bankTransactionId?: string;
+            bankCode?: string;
+            note?: string;
+            createdBy?: number;
+        };
+        UpdateShippingDto: {
+            trackingCode?: string;
+            trackingUrl?: string;
+            estimatedDeliveryAt?: string;
+            note?: string;
+        };
     };
     responses: never;
     parameters: never;
@@ -1991,6 +2358,344 @@ export interface operations {
                 content: {
                     "application/json": string;
                 };
+            };
+        };
+    };
+    OrderController_findAll: {
+        parameters: {
+            query?: {
+                status?: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+                customerId?: number;
+                shopLocationId?: number;
+                channel?: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";
+                search?: string;
+                fromDate?: string;
+                toDate?: string;
+                minAmount?: number;
+                maxAmount?: number;
+                sortBy?: "createdAt" | "status" | "totalAmount";
+                sortOrder?: "ASC" | "DESC";
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateOrderDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_getStats: {
+        parameters: {
+            query?: {
+                shopLocationId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_findByCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_findOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateOrderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_getStatusHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_getPayments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_addPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_changeStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeOrderStatusDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CancelOrderDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_markShipped: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_markDelivered: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_markDeliveryFailed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OrderController_updateShipping: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateShippingDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

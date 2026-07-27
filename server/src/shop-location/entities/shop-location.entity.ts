@@ -5,7 +5,6 @@ import {
   Column,
   CreateDateColumn,
   UpdateDateColumn,
-  Index,
 } from 'typeorm';
 
 export enum ShopStatus {
@@ -29,7 +28,6 @@ export class ShopLocation {
   @Column({ type: 'varchar', length: 255, comment: 'Tên cửa hàng' })
   name!: string;
 
-  @Index('idx_shop_code')
   @Column({ type: 'varchar', length: 50, unique: true, comment: 'Mã cửa hàng' })
   code!: string;
 

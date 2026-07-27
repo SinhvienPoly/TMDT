@@ -1,0 +1,650 @@
+{
+  "// ─────────────────────────────────────────────────────────────────────────": "",
+  "// TMDT Vietnam — Dữ liệu mẫu dùng trong Postman": "",
+  "// Thứ tự gọi: Categories → Products → Variants → ShopLocation → Inventory → Orders": "",
+  "// ─────────────────────────────────────────────────────────────────────────": "",
+
+  "1_categories": {
+    "POST /api/product-categories": [
+      {
+        "name": "Thời trang Nam",
+        "slug": "thoi-trang-nam",
+        "icon": "👔",
+        "color": "#1E40AF",
+        "sortOrder": 1
+      },
+      {
+        "name": "Điện tử",
+        "slug": "dien-tu",
+        "icon": "📱",
+        "color": "#0F766E",
+        "sortOrder": 2
+      },
+      {
+        "name": "Thực phẩm",
+        "slug": "thuc-pham",
+        "icon": "🍜",
+        "color": "#166534",
+        "sortOrder": 3
+      }
+    ]
+  },
+
+  "2_products": {
+    "POST /api/products": [
+
+      {
+        "_comment": "Sản phẩm 1 — Áo phông Uniqlo",
+        "name": "Áo phông nam Uniqlo Cotton Premium",
+        "sku": "UNQ-TS-001",
+        "slug": "ao-phong-nam-uniqlo-cotton-premium",
+        "brand": "Uniqlo",
+        "origin": "Nhật Bản",
+        "categoryId": 1,
+        "shopLocationId": 1,
+        "status": "active",
+        "condition": "new",
+        "price": 350000,
+        "salePrice": 299000,
+        "costPrice": 180000,
+        "stockQuantity": 200,
+        "weightGram": 200,
+        "isBulky": false,
+        "lowStockThreshold": 20,
+        "minPurchaseQty": 1,
+        "maxPurchaseQty": 10,
+        "shortDescription": "Áo phông cotton 100%, thoáng mát, bền màu",
+        "description": "<p>Chất liệu <strong>cotton 100%</strong> cao cấp từ Nhật Bản. Kiểu dáng Regular Fit phù hợp mọi vóc dáng.</p>",
+        "specifications": {
+          "Chất liệu": "Cotton 100%",
+          "Kiểu dáng": "Regular Fit",
+          "Xuất xứ": "Nhật Bản",
+          "Cổ áo": "Cổ tròn"
+        },
+        "tags": ["áo phông", "nam", "cotton", "uniqlo", "basic"],
+        "isFeatured": true,
+        "isNew": false
+      },
+
+      {
+        "_comment": "Sản phẩm 2 — Samsung Galaxy S25",
+        "name": "Samsung Galaxy S25 Ultra 256GB",
+        "sku": "SAM-S25U-256",
+        "slug": "samsung-galaxy-s25-ultra-256gb",
+        "brand": "Samsung",
+        "origin": "Hàn Quốc",
+        "categoryId": 2,
+        "shopLocationId": 1,
+        "status": "active",
+        "condition": "new",
+        "price": 31990000,
+        "salePrice": 29990000,
+        "costPrice": 22000000,
+        "stockQuantity": 50,
+        "weightGram": 218,
+        "isBulky": false,
+        "requiresSpecialHandling": true,
+        "lowStockThreshold": 5,
+        "shortDescription": "Flagship Samsung 2025, camera 200MP, bút S-Pen",
+        "specifications": {
+          "Màn hình": "6.9 inch QHD+ Dynamic AMOLED",
+          "Chip": "Snapdragon 8 Elite",
+          "RAM": "12GB",
+          "Bộ nhớ": "256GB",
+          "Camera": "200MP + 50MP + 10MP + 12MP",
+          "Pin": "5000mAh, sạc 45W",
+          "OS": "Android 15"
+        },
+        "tags": ["samsung", "galaxy", "s25", "smartphone", "flagship"],
+        "isFeatured": true,
+        "isNew": true
+      },
+
+      {
+        "_comment": "Sản phẩm 3 — Tai nghe Sony",
+        "name": "Tai nghe chống ồn Sony WH-1000XM5",
+        "sku": "SNY-WH1000XM5",
+        "slug": "tai-nghe-sony-wh-1000xm5",
+        "brand": "Sony",
+        "origin": "Nhật Bản",
+        "categoryId": 2,
+        "shopLocationId": 1,
+        "status": "active",
+        "condition": "new",
+        "price": 8490000,
+        "salePrice": 6990000,
+        "costPrice": 5000000,
+        "stockQuantity": 30,
+        "weightGram": 250,
+        "lowStockThreshold": 5,
+        "shortDescription": "Tai nghe không dây chống ồn hàng đầu, pin 30 giờ",
+        "specifications": {
+          "Driver": "30mm",
+          "Tần số đáp ứng": "4Hz – 40kHz",
+          "Thời lượng pin": "30 giờ",
+          "Kết nối": "Bluetooth 5.2",
+          "Chống ồn": "Active Noise Cancelling (ANC)",
+          "Trọng lượng": "250g"
+        },
+        "tags": ["tai nghe", "sony", "bluetooth", "chống ồn", "wireless"],
+        "isFeatured": true,
+        "isNew": false
+      },
+
+      {
+        "_comment": "Sản phẩm 4 — Cà phê Đà Lạt",
+        "name": "Cà phê Arabica Đà Lạt rang mộc 500g",
+        "sku": "CF-ARA-DL-500",
+        "slug": "ca-phe-arabica-da-lat-rang-moc-500g",
+        "brand": "Cà phê Đà Lạt",
+        "origin": "Đà Lạt, Lâm Đồng",
+        "categoryId": 3,
+        "shopLocationId": 1,
+        "status": "active",
+        "condition": "new",
+        "price": 185000,
+        "costPrice": 90000,
+        "stockQuantity": 500,
+        "weightGram": 550,
+        "lowStockThreshold": 50,
+        "minPurchaseQty": 1,
+        "maxPurchaseQty": 20,
+        "shortDescription": "Arabica nguyên chất rang mộc, hương thơm dịu nhẹ, độ chua thanh",
+        "specifications": {
+          "Loại hạt": "Arabica 100%",
+          "Rang": "Medium Roast",
+          "Vùng trồng": "Cầu Đất, Đà Lạt",
+          "Độ cao": "1.500m - 1.700m",
+          "Hạn dùng": "12 tháng"
+        },
+        "tags": ["cà phê", "arabica", "đà lạt", "rang mộc", "specialty"],
+        "isFeatured": false,
+        "isNew": false
+      },
+
+      {
+        "_comment": "Sản phẩm 5 — Nồi cơm Sunhouse",
+        "name": "Nồi cơm điện tử Sunhouse SHD8888 1.8L",
+        "sku": "SH-NC-8888",
+        "slug": "noi-com-dien-sunhouse-shd8888-18l",
+        "brand": "Sunhouse",
+        "origin": "Việt Nam",
+        "categoryId": 1,
+        "shopLocationId": 1,
+        "status": "active",
+        "condition": "new",
+        "price": 890000,
+        "salePrice": 750000,
+        "costPrice": 450000,
+        "stockQuantity": 80,
+        "weightGram": 2500,
+        "lengthCm": 30,
+        "widthCm": 28,
+        "heightCm": 25,
+        "isBulky": false,
+        "lowStockThreshold": 10,
+        "shortDescription": "Nồi cơm điện tử 1.8L, giữ nhiệt 24h, hẹn giờ thông minh",
+        "specifications": {
+          "Dung tích": "1.8L",
+          "Công suất": "700W",
+          "Điện áp": "220V/50Hz",
+          "Chức năng": "Nấu, Hâm nóng, Hẹn giờ",
+          "Xuất xứ": "Việt Nam",
+          "Bảo hành": "12 tháng"
+        },
+        "tags": ["nồi cơm", "sunhouse", "gia dụng", "bếp"],
+        "isFeatured": false,
+        "isNew": false
+      }
+
+    ]
+  },
+
+  "3_variants": {
+    "POST /api/product-variants/bulk": [
+
+      {
+        "_comment": "Biến thể cho Áo phông Uniqlo (productId: 1)",
+        "productId": 1,
+        "variants": [
+          { "sku": "UNQ-TS-001-WHT-S",  "color": "Trắng", "colorHex": "#FFFFFF", "size": "S",   "stockQuantity": 30, "isDefault": false, "sortOrder": 0 },
+          { "sku": "UNQ-TS-001-WHT-M",  "color": "Trắng", "colorHex": "#FFFFFF", "size": "M",   "stockQuantity": 50, "isDefault": true,  "sortOrder": 1 },
+          { "sku": "UNQ-TS-001-WHT-L",  "color": "Trắng", "colorHex": "#FFFFFF", "size": "L",   "stockQuantity": 40, "isDefault": false, "sortOrder": 2 },
+          { "sku": "UNQ-TS-001-WHT-XL", "color": "Trắng", "colorHex": "#FFFFFF", "size": "XL",  "stockQuantity": 20, "priceAdjustment": 20000, "sortOrder": 3 },
+          { "sku": "UNQ-TS-001-BLK-M",  "color": "Đen",   "colorHex": "#1C1C1C", "size": "M",   "stockQuantity": 45, "isDefault": false, "sortOrder": 4 },
+          { "sku": "UNQ-TS-001-BLK-L",  "color": "Đen",   "colorHex": "#1C1C1C", "size": "L",   "stockQuantity": 35, "isDefault": false, "sortOrder": 5 },
+          { "sku": "UNQ-TS-001-NVY-M",  "color": "Navy",  "colorHex": "#1E3A5F", "size": "M",   "stockQuantity": 25, "isDefault": false, "sortOrder": 6 }
+        ]
+      },
+
+      {
+        "_comment": "Biến thể cho Samsung S25 (productId: 2)",
+        "productId": 2,
+        "variants": [
+          { "sku": "SAM-S25U-256-BLK", "color": "Titanium Black",  "colorHex": "#2C2C2C", "stockQuantity": 15, "isDefault": true,  "sortOrder": 0 },
+          { "sku": "SAM-S25U-256-SLV", "color": "Titanium Silver", "colorHex": "#C0C0C0", "stockQuantity": 15, "isDefault": false, "sortOrder": 1 },
+          { "sku": "SAM-S25U-256-VLT", "color": "Titanium Violet", "colorHex": "#7C3AED", "stockQuantity": 10, "isDefault": false, "sortOrder": 2 },
+          { "sku": "SAM-S25U-512-BLK", "color": "Titanium Black",  "colorHex": "#2C2C2C", "size": "512GB", "price": 35990000, "salePrice": 33990000, "stockQuantity": 5, "priceAdjustment": 4000000, "sortOrder": 3 }
+        ]
+      },
+
+      {
+        "_comment": "Biến thể cho Sony WH-1000XM5 (productId: 3)",
+        "productId": 3,
+        "variants": [
+          { "sku": "SNY-WH1000XM5-BLK", "color": "Đen",  "colorHex": "#1C1C1C", "stockQuantity": 18, "isDefault": true,  "sortOrder": 0 },
+          { "sku": "SNY-WH1000XM5-SLV", "color": "Bạc",  "colorHex": "#E8E8E8", "stockQuantity": 12, "isDefault": false, "sortOrder": 1 }
+        ]
+      },
+
+      {
+        "_comment": "Biến thể cho Cà phê Đà Lạt (productId: 4)",
+        "productId": 4,
+        "variants": [
+          { "sku": "CF-ARA-DL-500-GROUND", "size": "Xay sẵn",    "stockQuantity": 200, "isDefault": true,  "sortOrder": 0 },
+          { "sku": "CF-ARA-DL-500-WHOLE",  "size": "Hạt nguyên", "stockQuantity": 150, "isDefault": false, "sortOrder": 1 },
+          { "sku": "CF-ARA-DL-500-COARSE", "size": "Xay thô",    "stockQuantity": 150, "isDefault": false, "sortOrder": 2 }
+        ]
+      }
+    ]
+  },
+
+  "4_shop_location": {
+    "POST /api/shop-locations": [
+      {
+        "name": "TMDT Store — Hà Nội",
+        "code": "HN-001",
+        "type": "branch",
+        "status": "active",
+        "streetAddress": "123 Phố Huế",
+        "ward": "Phường Bùi Thị Xuân",
+        "district": "Quận Hai Bà Trưng",
+        "city": "Hà Nội",
+        "cityCode": "HN",
+        "latitude": 21.02850,
+        "longitude": 105.85420,
+        "phone": "024-3456-7890",
+        "email": "hanoi@tmdt.vn",
+        "maxDeliveryRadius": 30,
+        "supportsDelivery": true,
+        "supportsPickup": true
+      },
+      {
+        "name": "TMDT Kho Chính — Hà Nội",
+        "code": "HN-WH-001",
+        "type": "main_warehouse",
+        "status": "active",
+        "streetAddress": "45 Đường Giải Phóng",
+        "ward": "Phường Phương Liệt",
+        "district": "Quận Thanh Xuân",
+        "city": "Hà Nội",
+        "cityCode": "HN",
+        "latitude": 20.99470,
+        "longitude": 105.84120,
+        "phone": "024-3456-0001",
+        "email": "warehouse@tmdt.vn",
+        "maxDeliveryRadius": 50,
+        "supportsDelivery": true,
+        "supportsPickup": false
+      }
+    ]
+  },
+
+  "5_inventory": {
+
+    "5a_purchase_order": {
+      "POST /api/inventory/purchase-orders": {
+        "_comment": "Nhập hàng từ nhà cung cấp vào kho HN-WH-001 (shopLocationId: 2)",
+        "supplierName": "Công ty TNHH Thời trang Việt Tiến",
+        "supplierPhone": "028-3822-1234",
+        "supplierAddress": "36 Lý Tự Trọng, Q1, TP.HCM",
+        "shopLocationId": 2,
+        "shippingCost": 500000,
+        "taxAmount": 0,
+        "expectedAt": "2025-05-01T08:00:00Z",
+        "note": "Hàng nhập tháng 5 — áo phông + tai nghe",
+        "items": [
+          {
+            "productId": 1,
+            "variantId": 1,
+            "quantityOrdered": 100,
+            "unitPrice": 175000,
+            "note": "Trắng / S"
+          },
+          {
+            "productId": 1,
+            "variantId": 2,
+            "quantityOrdered": 150,
+            "unitPrice": 175000,
+            "note": "Trắng / M — hàng chạy nhất"
+          },
+          {
+            "productId": 1,
+            "variantId": 4,
+            "quantityOrdered": 80,
+            "unitPrice": 180000,
+            "note": "Trắng / XL"
+          },
+          {
+            "productId": 3,
+            "variantId": 8,
+            "quantityOrdered": 20,
+            "unitPrice": 4900000,
+            "note": "Sony WH-1000XM5 màu đen"
+          }
+        ]
+      }
+    },
+
+    "5b_receive_purchase_order": {
+      "POST /api/inventory/purchase-orders/1/receive": {
+        "_comment": "Nhận hàng vào kho (nhận đủ tất cả các dòng)",
+        "items": [
+          { "itemId": 1, "quantityReceived": 100 },
+          { "itemId": 2, "quantityReceived": 150 },
+          { "itemId": 3, "quantityReceived": 80  },
+          { "itemId": 4, "quantityReceived": 20  }
+        ],
+        "note": "Xe hàng về lúc 9h sáng, kiểm hàng đủ số lượng"
+      }
+    },
+
+    "5c_manual_transactions": {
+      "POST /api/inventory/transactions": [
+        {
+          "_comment": "Nhập thêm cà phê vào kho",
+          "productId": 4,
+          "variantId": 5,
+          "shopLocationId": 1,
+          "type": "purchase_in",
+          "quantity": 300,
+          "unitPrice": 85000,
+          "partnerName": "HTX Nông nghiệp Cầu Đất",
+          "note": "Nhập cà phê xay sẵn tháng 5"
+        },
+        {
+          "_comment": "Nhập nồi cơm vào kho",
+          "productId": 5,
+          "shopLocationId": 1,
+          "type": "purchase_in",
+          "quantity": 50,
+          "unitPrice": 445000,
+          "partnerName": "Công ty Sunhouse Việt Nam",
+          "note": "Nhập nồi cơm đợt 2"
+        },
+        {
+          "_comment": "Điều chỉnh giảm (hàng bị lỗi phát hiện khi kiểm kê)",
+          "productId": 1,
+          "variantId": 5,
+          "shopLocationId": 1,
+          "type": "damage_out",
+          "quantity": 3,
+          "note": "3 áo đen M bị ố màu khi nhập"
+        }
+      ]
+    },
+
+    "5d_stock_transfer": {
+      "POST /api/inventory/transfers": {
+        "_comment": "Chuyển hàng từ kho chính sang cửa hàng",
+        "fromShopId": 2,
+        "toShopId": 1,
+        "reason": "Cân bằng tồn kho — cửa hàng sắp hết hàng",
+        "expectedAt": "2025-05-02T10:00:00Z",
+        "note": "Chuyển áo phông và tai nghe sang cửa hàng Phố Huế",
+        "items": [
+          { "productId": 1, "variantId": 2, "quantityRequested": 50, "note": "Trắng M" },
+          { "productId": 1, "variantId": 4, "quantityRequested": 30, "note": "Trắng XL" },
+          { "productId": 3, "variantId": 8, "quantityRequested": 10, "note": "Sony đen" }
+        ]
+      }
+    },
+
+    "5e_stocktake": {
+      "POST /api/inventory/stocktakes": {
+        "_comment": "Kiểm kê kho cửa hàng cuối tháng",
+        "shopLocationId": 1,
+        "note": "Kiểm kê định kỳ cuối tháng 4/2025",
+        "items": [
+          { "productId": 1, "variantId": 1,  "quantityActual": 28, "note": "Đúng số lượng" },
+          { "productId": 1, "variantId": 2,  "quantityActual": 47, "note": "Thiếu 3 cái, kiểm tra camera" },
+          { "productId": 2, "variantId": 6,  "quantityActual": 15, "note": "OK" },
+          { "productId": 3, "variantId": 8,  "quantityActual": 17, "note": "Đúng" },
+          { "productId": 4, "variantId": 5,  "quantityActual": 202, "note": "Thừa 2 gói" },
+          { "productId": 5, "quantityActual": 49, "note": "Thiếu 1 hộp, tìm không thấy" }
+        ]
+      }
+    }
+
+  },
+
+  "6_orders": {
+
+    "6a_order_cod": {
+      "POST /api/orders": {
+        "_comment": "Đơn 1 — COD, mua áo + cà phê",
+        "customerName": "Nguyễn Văn An",
+        "customerPhone": "0912345678",
+        "customerEmail": "an.nguyen@gmail.com",
+        "channel": "website",
+        "shopLocationId": 1,
+        "paymentMethod": "cod",
+        "items": [
+          { "productId": 1, "variantId": 2, "quantity": 2 },
+          { "productId": 4, "variantId": 5, "quantity": 1 }
+        ],
+        "shippingAddress": {
+          "recipientName": "Nguyễn Văn An",
+          "recipientPhone": "0912345678",
+          "fullAddress": "45 Ngõ 20 Tạ Quang Bửu, Bách Khoa",
+          "ward": "Phường Bách Khoa",
+          "district": "Quận Hai Bà Trưng",
+          "city": "Hà Nội",
+          "latitude": 21.00420,
+          "longitude": 105.84310
+        },
+        "customerNote": "Giao giờ hành chính, gọi trước 15 phút"
+      }
+    },
+
+    "6b_order_bank_transfer": {
+      "POST /api/orders": {
+        "_comment": "Đơn 2 — Chuyển khoản, mua Samsung S25",
+        "customerName": "Trần Thị Bình",
+        "customerPhone": "0987654321",
+        "customerEmail": "binh.tran@company.vn",
+        "channel": "mobile_app",
+        "shopLocationId": 1,
+        "paymentMethod": "bank_transfer",
+        "couponCode": "SALE10",
+        "discountAmount": 500000,
+        "items": [
+          { "productId": 2, "variantId": 6, "quantity": 1 }
+        ],
+        "shippingAddress": {
+          "recipientName": "Trần Thị Bình",
+          "recipientPhone": "0987654321",
+          "fullAddress": "88 Láng Hạ, Đống Đa",
+          "ward": "Phường Láng Hạ",
+          "district": "Quận Đống Đa",
+          "city": "Hà Nội",
+          "latitude": 21.02180,
+          "longitude": 105.82440
+        },
+        "internalNote": "Khách VIP — giao hộp nguyên seal có dán băng keo"
+      }
+    },
+
+    "6c_order_momo": {
+      "POST /api/orders": {
+        "_comment": "Đơn 3 — MoMo, mua tai nghe + nồi cơm",
+        "customerName": "Lê Minh Cường",
+        "customerPhone": "0933112233",
+        "channel": "zalo",
+        "shopLocationId": 1,
+        "paymentMethod": "momo",
+        "items": [
+          { "productId": 3, "variantId": 8, "quantity": 1 },
+          { "productId": 5, "quantity": 1, "discountAmount": 50000 }
+        ],
+        "shippingAddress": {
+          "recipientName": "Lê Minh Cường",
+          "recipientPhone": "0933112233",
+          "fullAddress": "12 Trần Duy Hưng, Cầu Giấy",
+          "ward": "Phường Trung Hoà",
+          "district": "Quận Cầu Giấy",
+          "city": "Hà Nội",
+          "latitude": 21.01530,
+          "longitude": 105.79640
+        }
+      }
+    },
+
+    "6d_order_pos": {
+      "POST /api/orders": {
+        "_comment": "Đơn 4 — Bán tại quầy (POS), thanh toán tiền mặt",
+        "customerName": "Khách vãng lai",
+        "customerPhone": "0900000000",
+        "channel": "pos",
+        "shopLocationId": 1,
+        "paymentMethod": "cash",
+        "items": [
+          { "productId": 1, "variantId": 5, "quantity": 3 },
+          { "productId": 4, "variantId": 7, "quantity": 2 }
+        ],
+        "shippingAddress": {
+          "recipientName": "Khách vãng lai",
+          "recipientPhone": "0900000000",
+          "fullAddress": "123 Phố Huế — Nhận tại quầy",
+          "city": "Hà Nội"
+        },
+        "internalNote": "Khách mua tại cửa hàng, tự mang về"
+      }
+    },
+
+    "6e_order_installment": {
+      "POST /api/orders": {
+        "_comment": "Đơn 5 — Trả góp, mua Samsung S25 Ultra 512GB",
+        "customerName": "Phạm Hoàng Dũng",
+        "customerPhone": "0944556677",
+        "customerEmail": "dung.pham@gmail.com",
+        "channel": "website",
+        "shopLocationId": 1,
+        "paymentMethod": "installment",
+        "items": [
+          { "productId": 2, "variantId": 9, "quantity": 1 }
+        ],
+        "shippingAddress": {
+          "recipientName": "Phạm Hoàng Dũng",
+          "recipientPhone": "0944556677",
+          "fullAddress": "67 Nguyễn Chí Thanh, Đống Đa",
+          "ward": "Phường Láng Thượng",
+          "district": "Quận Đống Đa",
+          "city": "Hà Nội",
+          "latitude": 21.02770,
+          "longitude": 105.81230
+        },
+        "internalNote": "Trả góp 12 tháng qua Home Credit — cần xác minh CMND"
+      }
+    },
+
+    "6f_order_actions": {
+      "_comment": "Các thao tác xử lý đơn sau khi tạo",
+
+      "confirm_order": {
+        "PATCH /api/orders/1/confirm": { "staffId": 1 }
+      },
+
+      "change_status_processing": {
+        "PATCH /api/orders/1/status": {
+          "status": "processing",
+          "reason": "Đang đóng gói hàng",
+          "createdBy": 1,
+          "createdByName": "Nguyễn Nhân Viên"
+        }
+      },
+
+      "ship_order": {
+        "PATCH /api/orders/1/ship": {
+          "trackingCode": "GHN100234567",
+          "staffId": 1
+        }
+      },
+
+      "update_shipping": {
+        "PUT /api/orders/1/shipping": {
+          "trackingCode": "GHN100234567",
+          "trackingUrl": "https://tracking.ghn.dev?order_code=GHN100234567",
+          "estimatedDeliveryAt": "2025-04-26T17:00:00Z"
+        }
+      },
+
+      "add_payment_bank_transfer": {
+        "POST /api/orders/2/payments": {
+          "method": "bank_transfer",
+          "amount": 29490000,
+          "transactionRef": "FT25115A987654",
+          "bankTransactionId": "VCB20250425093015",
+          "bankCode": "VCB",
+          "note": "Khách CK qua Vietcombank lúc 9:30 ngày 25/04"
+        }
+      },
+
+      "mark_delivered": {
+        "PATCH /api/orders/1/deliver": { "staffId": 2 }
+      },
+
+      "cancel_order": {
+        "PATCH /api/orders/3/cancel": {
+          "reason": "Khách hàng gọi điện huỷ — đổi sang sản phẩm khác",
+          "createdBy": 1
+        }
+      }
+    },
+
+    "6g_return_flow": {
+      "_comment": "Luồng trả hàng đơn 1 (sau khi giao thành công)",
+
+      "create_return": {
+        "POST /api/orders/1/returns": {
+          "orderId": 1,
+          "reason": "size_not_fit",
+          "reasonDetail": "Khách mua size M nhưng mặc không vừa, muốn đổi sang L",
+          "evidenceUrls": [
+            "https://cdn.tmdt.vn/returns/evidence-001.jpg"
+          ],
+          "refundMethod": "bank_transfer",
+          "refundBankAccount": "0123456789",
+          "refundBankName": "Ngân hàng MB",
+          "items": [
+            { "orderItemId": 1, "quantityReturned": 1, "note": "1 áo Trắng M" }
+          ]
+        }
+      },
+
+      "review_return": {
+        "PATCH /api/orders/returns/1/review": {
+          "approved": true,
+          "approvedRefundAmount": 299000,
+          "staffNote": "Hàng còn mới, chấp nhận đổi trả",
+          "reviewedBy": 1
+        }
+      },
+
+      "receive_return": {
+        "POST /api/orders/returns/1/receive": {
+          "items": [
+            {
+              "returnItemId": 1,
+              "quantityReceived": 1,
+              "condition": "good",
+              "inspectionNote": "Hàng còn mới, tag còn nguyên"
+            }
+          ],
+          "note": "Nhận hàng trả lúc 14h ngày 27/04"
+        }
+      }
+    }
+
+  }
+}

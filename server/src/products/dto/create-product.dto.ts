@@ -227,6 +227,10 @@ export class CreateProductDto {
   @IsBoolean()
   isFeatured?: boolean;
 
+  @IsOptional()
+  @IsBoolean()
+  isNew?: boolean;
+
   // ─── Quan hệ ──────────────────────────────────────────────────────────
   @IsOptional()
   @IsInt()

@@ -174,7 +174,7 @@ export class Product {
   category!: Category;
 
   @Column({ type: 'bigint', nullable: true })
-  shopLocationId!: number;
+  shopLocationId?: number;
 
   @OneToMany(() => ProductVariant, (v) => v.product)
   variants!: ProductVariant[];

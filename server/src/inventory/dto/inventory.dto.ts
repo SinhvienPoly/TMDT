@@ -20,9 +20,10 @@ export class CreateTransactionDto {
   @IsPositive()
   variantId?: number;
 
+  @IsOptional()
   @IsInt()
   @IsPositive()
-  shopLocationId!: number;
+  shopLocationId?: number;
 
   @IsEnum(TransactionType)
   type!: TransactionType;

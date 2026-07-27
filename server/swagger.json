@@ -1388,6 +1388,563 @@
           "ShopLocation"
         ]
       }
+    },
+    "/api/orders": {
+      "post": {
+        "operationId": "OrderController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/orders\nTạo đơn hàng mới\n\n{\n  \"customerName\": \"Nguyễn Văn A\",\n  \"customerPhone\": \"0912345678\",\n  \"channel\": \"website\",\n  \"shopLocationId\": 1,\n  \"paymentMethod\": \"cod\",\n  \"items\": [\n    { \"productId\": 1, \"variantId\": 2, \"quantity\": 2 },\n    { \"productId\": 3, \"quantity\": 1, \"discountAmount\": 10000 }\n  ],\n  \"shippingAddress\": {\n    \"recipientName\": \"Nguyễn Văn A\",\n    \"recipientPhone\": \"0912345678\",\n    \"fullAddress\": \"123 Phố Huế, Hai Bà Trưng, Hà Nội\",\n    \"city\": \"Hà Nội\"\n  },\n  \"customerNote\": \"Giao giờ hành chính\"\n}",
+        "tags": [
+          "Order"
+        ]
+      },
+      "get": {
+        "operationId": "OrderController_findAll",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "confirmed",
+                "processing",
+                "ready_to_ship",
+                "shipping",
+                "delivered",
+                "cancelled",
+                "return_requested",
+                "returning",
+                "returned",
+                "refunded"
+              ]
+            }
+          },
+          {
+            "name": "customerId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "shopLocationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "channel",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "website",
+                "mobile_app",
+                "pos",
+                "phone",
+                "zalo",
+                "facebook"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minAmount",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "maxAmount",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "status",
+                "totalAmount"
+              ]
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders\nLấy danh sách đơn hàng\n\nQuery: status, customerId, shopLocationId, channel, search,\n       fromDate, toDate, minAmount, maxAmount,\n       sortBy, sortOrder, page, limit",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/stats": {
+      "get": {
+        "operationId": "OrderController_getStats",
+        "parameters": [
+          {
+            "name": "shopLocationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders/stats?shopLocationId=1",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/code/{code}": {
+      "get": {
+        "operationId": "OrderController_findByCode",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders/code/:code",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "operationId": "OrderController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders/:id",
+        "tags": [
+          "Order"
+        ]
+      },
+      "put": {
+        "operationId": "OrderController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PUT /api/orders/:id\nCập nhật ghi chú, nhân viên phụ trách",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/status-history": {
+      "get": {
+        "operationId": "OrderController_getStatusHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders/:id/status-history",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/payments": {
+      "get": {
+        "operationId": "OrderController_getPayments",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/orders/:id/payments",
+        "tags": [
+          "Order"
+        ]
+      },
+      "post": {
+        "operationId": "OrderController_addPayment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/orders/:id/payments\nGhi nhận thanh toán\n\n{\n  \"method\": \"bank_transfer\",\n  \"amount\": 350000,\n  \"transactionRef\": \"FT25115123456\",\n  \"bankCode\": \"VCB\",\n  \"note\": \"CK qua MBBank\"\n}",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/status": {
+      "patch": {
+        "operationId": "OrderController_changeStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangeOrderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/status\nThay đổi trạng thái đơn hàng thủ công\n\n{ \"status\": \"confirmed\", \"reason\": \"Đã kiểm tra và xác nhận\", \"createdBy\": 5 }",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/confirm": {
+      "patch": {
+        "operationId": "OrderController_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/confirm\nXác nhận đơn hàng (shortcut)",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/cancel": {
+      "patch": {
+        "operationId": "OrderController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/cancel\nHuỷ đơn hàng\n\n{ \"reason\": \"Khách hàng yêu cầu huỷ\", \"createdBy\": 1 }",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/ship": {
+      "patch": {
+        "operationId": "OrderController_markShipped",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/ship\nGiao cho đơn vị vận chuyển\n\n{ \"trackingCode\": \"GHN123456789\", \"staffId\": 2 }",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/deliver": {
+      "patch": {
+        "operationId": "OrderController_markDelivered",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/deliver\nXác nhận giao thành công",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/delivery-failed": {
+      "patch": {
+        "operationId": "OrderController_markDeliveryFailed",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/orders/:id/delivery-failed\nGiao hàng thất bại\n\n{ \"reason\": \"Không liên lạc được khách\" }",
+        "tags": [
+          "Order"
+        ]
+      }
+    },
+    "/api/orders/{id}/shipping": {
+      "put": {
+        "operationId": "OrderController_updateShipping",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateShippingDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PUT /api/orders/:id/shipping\nCập nhật thông tin vận chuyển\n\n{ \"trackingCode\": \"VTP123\", \"trackingUrl\": \"https://...\", \"estimatedDeliveryAt\": \"2025-05-01T12:00:00Z\" }",
+        "tags": [
+          "Order"
+        ]
+      }
     }
   },
   "info": {
@@ -1593,10 +2150,7 @@
           "sortOrder": {
             "type": "number"
           }
-        },
-        "required": [
-          "productId"
-        ]
+        }
       },
       "CreateProductDto": {
         "type": "object",
@@ -1719,6 +2273,9 @@
             }
           },
           "isFeatured": {
+            "type": "boolean"
+          },
+          "isNew": {
             "type": "boolean"
           },
           "categoryId": {
@@ -2166,7 +2723,6 @@
           "viewCount",
           "categoryId",
           "category",
-          "shopLocationId",
           "variants",
           "createdAt",
           "updatedAt",
@@ -2572,6 +3128,277 @@
       "UpdateShopLocationDto": {
         "type": "object",
         "properties": {}
+      },
+      "CreateOrderItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "variantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1
+          },
+          "discountAmount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "ShippingAddressDto": {
+        "type": "object",
+        "properties": {
+          "recipientName": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "recipientPhone": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "fullAddress": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "ward": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "recipientName",
+          "recipientPhone",
+          "fullAddress",
+          "city"
+        ]
+      },
+      "CreateOrderDto": {
+        "type": "object",
+        "properties": {
+          "customerId": {
+            "type": "number"
+          },
+          "customerName": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "customerPhone": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "customerEmail": {
+            "type": "string",
+            "format": "email"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "website",
+              "mobile_app",
+              "pos",
+              "phone",
+              "zalo",
+              "facebook"
+            ]
+          },
+          "shopLocationId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateOrderItemDto"
+            }
+          },
+          "shippingAddress": {
+            "$ref": "#/components/schemas/ShippingAddressDto"
+          },
+          "paymentMethod": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "cod",
+              "bank_transfer",
+              "momo",
+              "zalo_pay",
+              "vnpay",
+              "vietqr",
+              "credit_card",
+              "installment"
+            ]
+          },
+          "couponCode": {
+            "type": "string",
+            "maxLength": 50
+          },
+          "discountAmount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "customerNote": {
+            "type": "string"
+          },
+          "internalNote": {
+            "type": "string"
+          },
+          "assignedTo": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "customerName",
+          "customerPhone",
+          "items",
+          "shippingAddress",
+          "paymentMethod"
+        ]
+      },
+      "UpdateOrderDto": {
+        "type": "object",
+        "properties": {
+          "customerNote": {
+            "type": "string"
+          },
+          "internalNote": {
+            "type": "string"
+          },
+          "assignedTo": {
+            "type": "number"
+          },
+          "shopLocationId": {
+            "type": "number"
+          }
+        }
+      },
+      "ChangeOrderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "confirmed",
+              "processing",
+              "ready_to_ship",
+              "shipping",
+              "delivered",
+              "cancelled",
+              "return_requested",
+              "returning",
+              "returned",
+              "refunded"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "number"
+          },
+          "createdByName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "CancelOrderDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "AddPaymentDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "cod",
+              "bank_transfer",
+              "momo",
+              "zalo_pay",
+              "vnpay",
+              "vietqr",
+              "credit_card",
+              "installment"
+            ]
+          },
+          "amount": {
+            "type": "number",
+            "minimum": 1
+          },
+          "transactionRef": {
+            "type": "string"
+          },
+          "bankTransactionId": {
+            "type": "string"
+          },
+          "bankCode": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "amount"
+        ]
+      },
+      "UpdateShippingDto": {
+        "type": "object",
+        "properties": {
+          "trackingCode": {
+            "type": "string"
+          },
+          "trackingUrl": {
+            "type": "string"
+          },
+          "estimatedDeliveryAt": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
       }
     }
   }

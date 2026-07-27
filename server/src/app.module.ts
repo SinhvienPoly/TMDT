@@ -14,6 +14,7 @@ import { UsersModule } from './users/users.module';
 import { AppController } from './app.controller';
 import { AuthModule } from './auth/auth.module';
 import { AppService } from './app.service';
+import { OrderModule } from './order/order.module';
 @Module({
   imports: [
     // Database
@@ -39,6 +40,8 @@ import { AppService } from './app.service';
     ProductImageModule,
 
     ShopLocationModule,
+
+    OrderModule,
   ],
   controllers: [AppController],
   providers: [

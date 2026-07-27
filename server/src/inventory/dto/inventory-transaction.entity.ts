@@ -5,7 +5,6 @@ import {
   CreateDateColumn,
   ManyToOne,
   JoinColumn,
-  Index,
   Check,
 } from 'typeorm';
 import { Product } from 'products/entities/product.entity';
@@ -53,11 +52,6 @@ export enum TransactionStatus {
  * - Tồn kho hiện tại = SUM(quantity) theo productId + shopLocationId
  */
 @Entity('inventory_transactions')
-@Index('idx_inv_product_shop', ['productId', 'shopLocationId'])
-@Index('idx_inv_variant_shop', ['variantId', 'shopLocationId'])
-@Index('idx_inv_type_status', ['type', 'status'])
-@Index('idx_inv_ref', ['referenceType', 'referenceId'])
-@Index('idx_inv_created', ['createdAt'])
 @Check('"quantity" != 0')
 export class InventoryTransaction {
   @PrimaryGeneratedColumn({ type: 'bigint' })
@@ -83,12 +77,12 @@ export class InventoryTransaction {
   variant!: ProductVariant;
 
   // ─── Kho ─────────────────────────────────────────────────────────────────
-  @Column({ type: 'bigint', comment: 'ID kho / cửa hàng' })
-  shopLocationId!: number;
+  @Column({ type: 'bigint', nullable: true, comment: 'ID kho / cửa hàng' })
+  shopLocationId?: number;
 
   @ManyToOne(() => ShopLocation, { nullable: false, eager: false })
   @JoinColumn({ name: 'shopLocationId' })
-  shopLocation!: ShopLocation;
+  shopLocation?: ShopLocation;
 
   // ─── Giao dịch ───────────────────────────────────────────────────────────
   @Column({ type: 'enum', enum: TransactionType, comment: 'Loại giao dịch' })

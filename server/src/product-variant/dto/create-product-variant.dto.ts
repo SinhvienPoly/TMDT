@@ -1,6 +1,5 @@
 import {
   IsString,
-  IsNotEmpty,
   IsOptional,
   IsInt,
   IsBoolean,
@@ -29,9 +28,9 @@ export class CreateProductVariantDto {
   @MaxLength(150)
   sku?: string;
 
+  @IsOptional()
   @IsInt()
-  @IsNotEmpty()
-  productId!: number;
+  productId?: number;
 
   @IsOptional()
   @IsString()

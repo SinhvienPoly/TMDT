@@ -71,6 +71,7 @@ export class ProductVariantController {
   @Post('bulk')
   async bulkCreate(@Body() dto: BulkCreateVariantDto) {
     const data = await this.service.bulkCreate(dto);
+
     return { success: true, message: `Đã tạo ${data.length} biến thể`, data };
   }
 
