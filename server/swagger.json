@@ -3129,6 +3129,857 @@
         "type": "object",
         "properties": {}
       },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "confirmed",
+          "processing",
+          "ready_to_ship",
+          "shipping",
+          "delivered",
+          "cancelled",
+          "return_requested",
+          "returning",
+          "returned",
+          "refunded"
+        ]
+      },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "unpaid",
+          "partially_paid",
+          "paid",
+          "refunding",
+          "refunded"
+        ]
+      },
+      "OrderChannel": {
+        "type": "string",
+        "enum": [
+          "website",
+          "mobile_app",
+          "pos",
+          "phone",
+          "zalo",
+          "facebook"
+        ]
+      },
+      "OrderItemStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "cancelled",
+          "returned"
+        ]
+      },
+      "OrderStatusHistory": {
+        "type": "object",
+        "properties": {
+          "fromStatus": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "orderId": {
+            "type": "number"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "toStatus": {
+            "nullable": true,
+            "enum": [
+              "pending",
+              "confirmed",
+              "processing",
+              "ready_to_ship",
+              "shipping",
+              "delivered",
+              "cancelled",
+              "return_requested",
+              "returning",
+              "returned",
+              "refunded"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "ipAddress": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "number"
+          },
+          "createdByName": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "order",
+          "toStatus",
+          "reason",
+          "ipAddress",
+          "createdBy",
+          "createdByName",
+          "metadata",
+          "createdAt"
+        ]
+      },
+      "PaymentMethod": {
+        "type": "string",
+        "enum": [
+          "cash",
+          "cod",
+          "bank_transfer",
+          "momo",
+          "zalo_pay",
+          "vnpay",
+          "vietqr",
+          "credit_card",
+          "installment"
+        ]
+      },
+      "PaymentTransactionStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "success",
+          "failed",
+          "cancelled",
+          "refunded"
+        ]
+      },
+      "OrderPayment": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentMethod"
+              }
+            ]
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentTransactionStatus"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "orderId": {
+            "type": "number"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "refundedAmount": {
+            "type": "number"
+          },
+          "transactionRef": {
+            "type": "string"
+          },
+          "bankTransactionId": {
+            "type": "string"
+          },
+          "bankCode": {
+            "type": "string"
+          },
+          "maskedAccount": {
+            "type": "string"
+          },
+          "paidAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "refundedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "gatewayResponse": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "note": {
+            "type": "string"
+          },
+          "createdBy": {
+            "type": "number"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "order",
+          "amount",
+          "refundedAmount",
+          "bankTransactionId",
+          "bankCode",
+          "maskedAccount",
+          "paidAt",
+          "refundedAt",
+          "gatewayResponse",
+          "note",
+          "createdBy",
+          "createdAt"
+        ]
+      },
+      "ShippingStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "picked_up",
+          "in_transit",
+          "delivered",
+          "failed",
+          "returning",
+          "returned"
+        ]
+      },
+      "ShippingProvider": {
+        "type": "string",
+        "enum": [
+          "internal",
+          "ghn",
+          "ghtk",
+          "vnpost",
+          "jnt",
+          "viettelpost",
+          "grab_express",
+          "ahamove"
+        ]
+      },
+      "OrderShipping": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ShippingStatus"
+              }
+            ]
+          },
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ShippingProvider"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "orderId": {
+            "type": "number"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "trackingCode": {
+            "type": "string"
+          },
+          "trackingUrl": {
+            "type": "string"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "recipientPhone": {
+            "type": "string"
+          },
+          "fullAddress": {
+            "type": "string"
+          },
+          "ward": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "distanceKm": {
+            "type": "number"
+          },
+          "shippingFee": {
+            "type": "number"
+          },
+          "codFee": {
+            "type": "number"
+          },
+          "codAmount": {
+            "type": "number"
+          },
+          "estimatedDeliveryAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "pickedUpAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deliveredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "failedAttempts": {
+            "type": "number"
+          },
+          "failureReason": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "order",
+          "trackingCode",
+          "trackingUrl",
+          "recipientName",
+          "recipientPhone",
+          "fullAddress",
+          "ward",
+          "district",
+          "city",
+          "latitude",
+          "longitude",
+          "distanceKm",
+          "shippingFee",
+          "codFee",
+          "codAmount",
+          "estimatedDeliveryAt",
+          "pickedUpAt",
+          "deliveredAt",
+          "failedAttempts",
+          "failureReason",
+          "note",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "Order": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderStatus"
+              }
+            ]
+          },
+          "paymentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PaymentStatus"
+              }
+            ]
+          },
+          "channel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderChannel"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "code": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "number"
+          },
+          "customerName": {
+            "type": "string"
+          },
+          "customerPhone": {
+            "type": "string"
+          },
+          "customerEmail": {
+            "type": "string"
+          },
+          "shopLocationId": {
+            "type": "number"
+          },
+          "shopLocation": {
+            "$ref": "#/components/schemas/ShopLocation"
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "discountAmount": {
+            "type": "number"
+          },
+          "couponCode": {
+            "type": "string"
+          },
+          "couponDiscount": {
+            "type": "number"
+          },
+          "shippingFee": {
+            "type": "number"
+          },
+          "taxAmount": {
+            "type": "number"
+          },
+          "totalAmount": {
+            "type": "number"
+          },
+          "paidAmount": {
+            "type": "number"
+          },
+          "confirmedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "shippedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deliveredAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "cancelledAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "customerNote": {
+            "type": "string"
+          },
+          "internalNote": {
+            "type": "string"
+          },
+          "cancelReason": {
+            "type": "string"
+          },
+          "assignedTo": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderItem"
+            }
+          },
+          "statusHistory": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderStatusHistory"
+            }
+          },
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderPayment"
+            }
+          },
+          "shippings": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderShipping"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deletedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "customerId",
+          "customerName",
+          "customerPhone",
+          "customerEmail",
+          "subtotal",
+          "discountAmount",
+          "couponCode",
+          "couponDiscount",
+          "shippingFee",
+          "taxAmount",
+          "totalAmount",
+          "paidAmount",
+          "confirmedAt",
+          "shippedAt",
+          "deliveredAt",
+          "cancelledAt",
+          "customerNote",
+          "internalNote",
+          "cancelReason",
+          "assignedTo",
+          "items",
+          "statusHistory",
+          "payments",
+          "shippings",
+          "createdAt",
+          "updatedAt",
+          "deletedAt"
+        ]
+      },
+      "OrderItem": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrderItemStatus"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "orderId": {
+            "type": "number"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "productId": {
+            "type": "number"
+          },
+          "product": {
+            "$ref": "#/components/schemas/Product"
+          },
+          "variantId": {
+            "type": "number"
+          },
+          "variant": {
+            "$ref": "#/components/schemas/ProductVariant"
+          },
+          "productName": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "variantName": {
+            "type": "string"
+          },
+          "imageUrl": {
+            "type": "string"
+          },
+          "originalQuantity": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "returnedQuantity": {
+            "type": "number"
+          },
+          "originalPrice": {
+            "type": "number"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "discountAmount": {
+            "type": "number"
+          },
+          "lineTotal": {
+            "type": "number"
+          },
+          "weightGram": {
+            "type": "number"
+          },
+          "isBulky": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orderId",
+          "order",
+          "productId",
+          "product",
+          "productName",
+          "imageUrl",
+          "originalQuantity",
+          "quantity",
+          "returnedQuantity",
+          "originalPrice",
+          "unitPrice",
+          "discountAmount",
+          "lineTotal",
+          "weightGram",
+          "isBulky"
+        ]
+      },
+      "ReturnItemCondition": {
+        "type": "string",
+        "enum": [
+          "sealed",
+          "good",
+          "used",
+          "damaged",
+          "defective"
+        ]
+      },
+      "ReturnStatus": {
+        "type": "string",
+        "enum": [
+          "requested",
+          "reviewing",
+          "approved",
+          "rejected",
+          "received",
+          "refunding",
+          "completed",
+          "cancelled"
+        ]
+      },
+      "ReturnReason": {
+        "type": "string",
+        "enum": [
+          "wrong_item",
+          "damaged",
+          "defective",
+          "not_as_described",
+          "changed_mind",
+          "size_not_fit",
+          "late_delivery",
+          "other"
+        ]
+      },
+      "RefundMethod": {
+        "type": "string",
+        "enum": [
+          "original_payment",
+          "bank_transfer",
+          "store_credit",
+          "cash"
+        ]
+      },
+      "OrderReturnItem": {
+        "type": "object",
+        "properties": {
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReturnItemCondition"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "orderReturnId": {
+            "type": "number"
+          },
+          "orderReturn": {
+            "$ref": "#/components/schemas/OrderReturn"
+          },
+          "orderItemId": {
+            "type": "number"
+          },
+          "orderItem": {
+            "$ref": "#/components/schemas/OrderItem"
+          },
+          "quantityReturned": {
+            "type": "number"
+          },
+          "quantityReceived": {
+            "type": "number"
+          },
+          "refundAmount": {
+            "type": "number"
+          },
+          "inspectionNote": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "orderReturnId",
+          "orderReturn",
+          "orderItemId",
+          "orderItem",
+          "quantityReturned",
+          "quantityReceived",
+          "refundAmount"
+        ]
+      },
+      "OrderReturn": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReturnStatus"
+              }
+            ]
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ReturnReason"
+              }
+            ]
+          },
+          "refundMethod": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/RefundMethod"
+              }
+            ]
+          },
+          "id": {
+            "type": "number"
+          },
+          "code": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "number"
+          },
+          "order": {
+            "$ref": "#/components/schemas/Order"
+          },
+          "reasonDetail": {
+            "type": "string"
+          },
+          "evidenceUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requestedRefundAmount": {
+            "type": "number"
+          },
+          "approvedRefundAmount": {
+            "type": "number"
+          },
+          "refundBankAccount": {
+            "type": "string"
+          },
+          "refundBankName": {
+            "type": "string"
+          },
+          "staffNote": {
+            "type": "string"
+          },
+          "rejectionReason": {
+            "type": "string"
+          },
+          "reviewedBy": {
+            "type": "number"
+          },
+          "reviewedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "returnDeadline": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "receivedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "refundedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderReturnItem"
+            }
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "updatedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "orderId",
+          "order",
+          "reasonDetail",
+          "evidenceUrls",
+          "requestedRefundAmount",
+          "approvedRefundAmount",
+          "refundBankAccount",
+          "refundBankName",
+          "staffNote",
+          "rejectionReason",
+          "reviewedBy",
+          "reviewedAt",
+          "returnDeadline",
+          "receivedAt",
+          "refundedAt",
+          "items",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
       "CreateOrderItemDto": {
         "type": "object",
         "properties": {

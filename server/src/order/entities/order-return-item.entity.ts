@@ -8,6 +8,7 @@ import {
 } from 'typeorm';
 import { OrderReturn } from './order-return.entity';
 import { OrderItem } from './order-item.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum ReturnItemCondition {
   SEALED = 'sealed', // Còn nguyên seal
@@ -46,6 +47,10 @@ export class OrderReturnItem {
   @Column({ type: 'integer', default: 0, comment: 'Số lượng đã nhận về kho' })
   quantityReceived!: number;
 
+  @ApiPropertyOptional({
+    enum: ReturnItemCondition,
+    enumName: 'ReturnItemCondition', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: ReturnItemCondition,

@@ -8,6 +8,7 @@ import {
   Check,
 } from 'typeorm';
 import { Order } from './order.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum PaymentMethod {
   CASH = 'cash', // Tiền mặt
@@ -47,9 +48,17 @@ export class OrderPayment {
   order!: Order;
 
   // ─── Phương thức thanh toán ───────────────────────────────────────────────
+  @ApiPropertyOptional({
+    enum: PaymentMethod,
+    enumName: 'PaymentMethod', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: PaymentMethod })
   method!: PaymentMethod;
 
+  @ApiPropertyOptional({
+    enum: PaymentTransactionStatus,
+    enumName: 'PaymentTransactionStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: PaymentTransactionStatus,

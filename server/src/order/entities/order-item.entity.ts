@@ -10,6 +10,7 @@ import {
 import { Order } from './order.entity';
 import { Product } from 'products/entities/product.entity';
 import { ProductVariant } from 'product-variant/entities/product-variant.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum OrderItemStatus {
   ACTIVE = 'active', // Bình thường
@@ -126,6 +127,10 @@ export class OrderItem {
   @Column({ type: 'boolean', default: false })
   isBulky!: boolean;
 
+  @ApiPropertyOptional({
+    enum: OrderItemStatus,
+    enumName: 'OrderItemStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: OrderItemStatus,

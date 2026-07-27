@@ -946,7 +946,7 @@ export interface components {
         ProductCondition: "new" | "like_new" | "good" | "fair";
         CreateProductVariantDto: {
             sku?: string;
-            productId: number;
+            productId?: number;
             color?: string;
             colorHex?: string;
             size?: string;
@@ -1000,6 +1000,7 @@ export interface components {
             metaDescription?: string;
             tags?: string[];
             isFeatured?: boolean;
+            isNew?: boolean;
             categoryId?: number;
             shopLocationId?: number;
             variants?: components["schemas"]["CreateProductVariantDto"][];
@@ -1230,6 +1231,215 @@ export interface components {
         UpdateProductImageDto: Record<string, never>;
         CreateShopLocationDto: Record<string, never>;
         UpdateShopLocationDto: Record<string, never>;
+        /** @enum {string} */
+        OrderStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+        /** @enum {string} */
+        PaymentStatus: "unpaid" | "partially_paid" | "paid" | "refunding" | "refunded";
+        /** @enum {string} */
+        OrderChannel: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";
+        /** @enum {string} */
+        OrderItemStatus: "active" | "cancelled" | "returned";
+        OrderStatusHistory: {
+            fromStatus?: components["schemas"]["OrderStatus"] | null;
+            id: number;
+            orderId: number;
+            order: components["schemas"]["Order"];
+            /** @enum {string|null} */
+            toStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded" | null;
+            reason: string;
+            ipAddress: string;
+            createdBy: number;
+            createdByName: string;
+            metadata: {
+                [key: string]: unknown;
+            };
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {string} */
+        PaymentMethod: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+        /** @enum {string} */
+        PaymentTransactionStatus: "pending" | "success" | "failed" | "cancelled" | "refunded";
+        OrderPayment: {
+            method?: components["schemas"]["PaymentMethod"];
+            status?: components["schemas"]["PaymentTransactionStatus"];
+            id: number;
+            orderId: number;
+            order: components["schemas"]["Order"];
+            amount: number;
+            refundedAmount: number;
+            transactionRef?: string;
+            bankTransactionId: string;
+            bankCode: string;
+            maskedAccount: string;
+            /** Format: date-time */
+            paidAt: string;
+            /** Format: date-time */
+            refundedAt: string;
+            gatewayResponse: {
+                [key: string]: unknown;
+            };
+            note: string;
+            createdBy: number;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        /** @enum {string} */
+        ShippingStatus: "pending" | "picked_up" | "in_transit" | "delivered" | "failed" | "returning" | "returned";
+        /** @enum {string} */
+        ShippingProvider: "internal" | "ghn" | "ghtk" | "vnpost" | "jnt" | "viettelpost" | "grab_express" | "ahamove";
+        OrderShipping: {
+            status?: components["schemas"]["ShippingStatus"];
+            provider?: components["schemas"]["ShippingProvider"];
+            id: number;
+            orderId: number;
+            order: components["schemas"]["Order"];
+            trackingCode: string;
+            trackingUrl: string;
+            recipientName: string;
+            recipientPhone: string;
+            fullAddress: string;
+            ward: string;
+            district: string;
+            city: string;
+            latitude: number;
+            longitude: number;
+            distanceKm: number;
+            shippingFee: number;
+            codFee: number;
+            codAmount: number;
+            /** Format: date-time */
+            estimatedDeliveryAt: string;
+            /** Format: date-time */
+            pickedUpAt: string;
+            /** Format: date-time */
+            deliveredAt: string;
+            failedAttempts: number;
+            failureReason: string;
+            note: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        Order: {
+            status?: components["schemas"]["OrderStatus"];
+            paymentStatus?: components["schemas"]["PaymentStatus"];
+            channel?: components["schemas"]["OrderChannel"];
+            id: number;
+            code: string;
+            customerId: number;
+            customerName: string;
+            customerPhone: string;
+            customerEmail: string;
+            shopLocationId?: number;
+            shopLocation?: components["schemas"]["ShopLocation"];
+            subtotal: number;
+            discountAmount: number;
+            couponCode: string;
+            couponDiscount: number;
+            shippingFee: number;
+            taxAmount: number;
+            totalAmount: number;
+            paidAmount: number;
+            /** Format: date-time */
+            confirmedAt: string;
+            /** Format: date-time */
+            shippedAt: string;
+            /** Format: date-time */
+            deliveredAt: string;
+            /** Format: date-time */
+            cancelledAt: string;
+            customerNote: string;
+            internalNote: string;
+            cancelReason: string;
+            assignedTo: number;
+            items: components["schemas"]["OrderItem"][];
+            statusHistory: components["schemas"]["OrderStatusHistory"][];
+            payments: components["schemas"]["OrderPayment"][];
+            shippings: components["schemas"]["OrderShipping"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            /** Format: date-time */
+            deletedAt: string;
+        };
+        OrderItem: {
+            status?: components["schemas"]["OrderItemStatus"];
+            id: number;
+            orderId: number;
+            order: components["schemas"]["Order"];
+            productId: number;
+            product: components["schemas"]["Product"];
+            variantId?: number;
+            variant?: components["schemas"]["ProductVariant"];
+            productName: string;
+            sku?: string;
+            variantName?: string;
+            imageUrl: string;
+            originalQuantity: number;
+            quantity: number;
+            returnedQuantity: number;
+            originalPrice: number;
+            unitPrice: number;
+            discountAmount: number;
+            lineTotal: number;
+            weightGram: number;
+            isBulky: boolean;
+            note?: string;
+        };
+        /** @enum {string} */
+        ReturnItemCondition: "sealed" | "good" | "used" | "damaged" | "defective";
+        /** @enum {string} */
+        ReturnStatus: "requested" | "reviewing" | "approved" | "rejected" | "received" | "refunding" | "completed" | "cancelled";
+        /** @enum {string} */
+        ReturnReason: "wrong_item" | "damaged" | "defective" | "not_as_described" | "changed_mind" | "size_not_fit" | "late_delivery" | "other";
+        /** @enum {string} */
+        RefundMethod: "original_payment" | "bank_transfer" | "store_credit" | "cash";
+        OrderReturnItem: {
+            condition?: components["schemas"]["ReturnItemCondition"];
+            id: number;
+            orderReturnId: number;
+            orderReturn: components["schemas"]["OrderReturn"];
+            orderItemId: number;
+            orderItem: components["schemas"]["OrderItem"];
+            quantityReturned: number;
+            quantityReceived: number;
+            refundAmount: number;
+            inspectionNote?: string;
+        };
+        OrderReturn: {
+            status?: components["schemas"]["ReturnStatus"];
+            reason?: components["schemas"]["ReturnReason"];
+            refundMethod?: components["schemas"]["RefundMethod"];
+            id: number;
+            code: string;
+            orderId: number;
+            order: components["schemas"]["Order"];
+            reasonDetail: string;
+            evidenceUrls: string[];
+            requestedRefundAmount: number;
+            approvedRefundAmount: number;
+            refundBankAccount: string;
+            refundBankName: string;
+            staffNote: string;
+            rejectionReason: string;
+            reviewedBy: number;
+            /** Format: date-time */
+            reviewedAt: string;
+            /** Format: date-time */
+            returnDeadline: string;
+            /** Format: date-time */
+            receivedAt: string;
+            /** Format: date-time */
+            refundedAt: string;
+            items: components["schemas"]["OrderReturnItem"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
         CreateOrderItemDto: {
             productId: number;
             variantId?: number;

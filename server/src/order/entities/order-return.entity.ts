@@ -10,6 +10,7 @@ import {
 } from 'typeorm';
 import { Order } from './order.entity';
 import { OrderReturnItem } from './order-return-item.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum ReturnStatus {
   REQUESTED = 'requested', // Khách yêu cầu
@@ -63,9 +64,17 @@ export class OrderReturn {
   @JoinColumn({ name: 'orderId' })
   order!: Order;
 
+  @ApiPropertyOptional({
+    enum: ReturnStatus,
+    enumName: 'ReturnStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: ReturnStatus, default: ReturnStatus.REQUESTED })
   status!: ReturnStatus;
 
+  @ApiPropertyOptional({
+    enum: ReturnReason,
+    enumName: 'ReturnReason', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: ReturnReason })
   reason!: ReturnReason;
 
@@ -91,6 +100,10 @@ export class OrderReturn {
   })
   approvedRefundAmount!: number;
 
+  @ApiPropertyOptional({
+    enum: RefundMethod,
+    enumName: 'RefundMethod', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: RefundMethod, nullable: true })
   refundMethod!: RefundMethod;
 

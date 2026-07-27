@@ -7,6 +7,7 @@ import {
   JoinColumn,
 } from 'typeorm';
 import { Order } from './order.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 /**
  * Lịch sử thay đổi trạng thái đơn hàng
@@ -42,6 +43,10 @@ export class OrderStatusHistory {
   @JoinColumn({ name: 'orderId' })
   order!: Order;
 
+  @ApiPropertyOptional({
+    enum: OrderStatus,
+    enumName: 'OrderStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: OrderStatus,

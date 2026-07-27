@@ -8,6 +8,7 @@ import {
   JoinColumn,
 } from 'typeorm';
 import { Order } from './order.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum ShippingStatus {
   PENDING = 'pending', // Chờ lấy hàng
@@ -46,6 +47,10 @@ export class OrderShipping {
   @JoinColumn({ name: 'orderId' })
   order!: Order;
 
+  @ApiPropertyOptional({
+    enum: ShippingStatus,
+    enumName: 'ShippingStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: ShippingStatus,
@@ -54,6 +59,10 @@ export class OrderShipping {
   status!: ShippingStatus;
 
   // ─── Đơn vị vận chuyển ───────────────────────────────────────────────────
+  @ApiPropertyOptional({
+    enum: ShippingProvider,
+    enumName: 'ShippingProvider', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({
     type: 'enum',
     enum: ShippingProvider,

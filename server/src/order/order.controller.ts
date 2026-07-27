@@ -21,7 +21,24 @@ import {
   UpdateShippingDto,
   OrderQueryDto,
 } from './dto/order.dto';
+import { ApiExtraModels } from '@nestjs/swagger';
+import { Order } from './entities/order.entity';
+import { OrderPayment } from './entities/order-payment.entity';
+import { OrderReturnItem } from './entities/order-return-item.entity';
+import { OrderItem } from './entities/order-item.entity';
+import { OrderReturn } from './entities/order-return.entity';
+import { OrderShipping } from './entities/order-shipping.entity';
+import { OrderStatusHistory } from './entities/order-status-history.entity';
 
+@ApiExtraModels(
+  Order,
+  OrderPayment,
+  OrderReturnItem,
+  OrderItem,
+  OrderReturn,
+  OrderShipping,
+  OrderStatusHistory,
+)
 @Controller('api/orders')
 export class OrderController {
   constructor(private readonly service: OrderService) {}

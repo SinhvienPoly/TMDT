@@ -15,6 +15,7 @@ import { OrderItem } from './order-item.entity';
 import { OrderStatusHistory } from './order-status-history.entity';
 import { OrderPayment } from './order-payment.entity';
 import { OrderShipping } from './order-shipping.entity';
+import { ApiPropertyOptional } from '@nestjs/swagger';
 
 export enum OrderStatus {
   PENDING = 'pending', // Chờ xác nhận
@@ -94,12 +95,24 @@ export class Order {
   customerEmail!: string;
 
   // ─── Trạng thái ──────────────────────────────────────────────────────────
+  @ApiPropertyOptional({
+    enum: OrderStatus,
+    enumName: 'OrderStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: OrderStatus, default: OrderStatus.PENDING })
   status!: OrderStatus;
 
+  @ApiPropertyOptional({
+    enum: PaymentStatus,
+    enumName: 'PaymentStatus', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: PaymentStatus, default: PaymentStatus.UNPAID })
   paymentStatus!: PaymentStatus;
 
+  @ApiPropertyOptional({
+    enum: OrderChannel,
+    enumName: 'OrderChannel', // 👈 Đặt tên này để Swagger nhóm thành 1 Schema Enum riêng
+  })
   @Column({ type: 'enum', enum: OrderChannel, default: OrderChannel.WEBSITE })
   channel!: OrderChannel;
 
