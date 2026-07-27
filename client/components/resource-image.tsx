@@ -25,7 +25,6 @@ import {
 import { GoTrash } from "react-icons/go";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 
-import SkeletonLoadingImage from "./skeleton-loading-image";
 import { deleteImageAction } from "@/app/actions/cloudinary";
 import type { ResourceApiResponse } from "@/lib/cloudinary";
 import { useResponsive } from "@/hooks/use-responsive";
@@ -189,8 +188,8 @@ const ResourceImage = ({
                                         "overflow-hidden w-full h-full relative",
                                         "border border-primary/30 rounded pt-1",
                                         {
-                                            "": breakpoints !== 0,
-                                            "": breakpoints === 0,
+                                            // "": breakpoints !== 0,
+                                            // "": breakpoints === 0,
                                         },
                                     )}
                                     key={img.public_id}
@@ -226,7 +225,7 @@ const ResourceImage = ({
                                 </Field>
                             ))
                         ) : (
-                            <SkeletonLoadingImage />
+                            <p>Không có ảnh nào</p>
                         )}
                     </div>
                 </FieldGroup>
@@ -246,8 +245,8 @@ const ResourceImage = ({
                                         "overflow-hidden w-full h-full relative",
                                         "border border-primary/30 rounded pt-1",
                                         {
-                                            "": breakpoints !== 0,
-                                            "": breakpoints === 0,
+                                            // "": breakpoints !== 0,
+                                            // "": breakpoints === 0,
                                         },
                                     )}
                                     key={img.public_id}
@@ -283,12 +282,12 @@ const ResourceImage = ({
                                 </Field>
                             ))
                         ) : (
-                            <SkeletonLoadingImage />
+                            <p>Không có ảnh nào</p>
                         )}
                     </div>
                 </FieldGroup>
             )}
-            {parseInt(resourceImages.resources.length.toString()) === 0 && <h2>Không có ảnh nảo</h2>}
+            {parseInt(resourceImages?.resources?.length.toString()) === 0 && <h2>Không có ảnh nảo</h2>}
         </div>
     );
 };

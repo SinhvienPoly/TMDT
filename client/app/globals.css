@@ -148,6 +148,30 @@
   z-index: 50;
 }
 
+/* Editor toolbar */
+/* Tăng chiều cao tối thiểu cho vùng nhập văn bản */
+.full-option-editor .ql-container {
+  min-height: 350px;
+  font-size: 16px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* Bo góc cho Toolbar */
+.full-option-editor .ql-toolbar {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+/* Tùy chỉnh hiển thị video responsive trong editor */
+.full-option-editor .ql-editor iframe {
+  width: 100%;
+  max-width: 560px;
+  height: 315px;
+  margin: 10px 0;
+}
+
 /* Ép z-index cho container của Cloudinary */
 /* #cloudinary-upload-widget, 
 .cloudinary_sub_window {

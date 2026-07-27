@@ -1,10 +1,11 @@
 "use client";
 import dynamic from "next/dynamic";
 
-const Editor = dynamic(() => import("@/components/editor/custom-editor"), {
-    ssr: false,
-    loading: () => <p className="text-center mt-10">Đang tải trình soạn thảo...</p>,
-});
+// Import động (Dynamic Import) và tắt SSR
+const FullOptionEditor = dynamic(
+    () => import("@/components/editor/full-option-editor"), // Trỏ đúng đường dẫn của bạn
+    { ssr: false, loading: () => <p>Đang tải trình soạn thảo...</p> },
+);
 
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -34,16 +35,15 @@ import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field
 import { AddProductFormData, addProductFormSchema } from "@/schemas/schema";
 import RenderImageSelected from "@/components/render-image-selected";
 import CustomSelectExtend from "@/components/custom-select-extend";
-import OnChangePlugin from "@/components/editor/onchange-plugin";
 import type { ResourceApiResponse } from "@/lib/cloudinary";
 import CustomTooltip from "@/components/custom-tooltip";
 import { useResponsive } from "@/hooks/use-responsive";
 import ControlImage from "@/components/control-image";
+import { SelectTypeImageEnum } from "@/types/image";
 import { GOOGLE_PLACES_LOCATION } from "@/const";
 import { Switch } from "@/components/ui/switch";
 import Variants from "@/components/variants";
 import { cn } from "@/lib/utils";
-import { SelectTypeImageEnum } from "@/types/image";
 
 // Cloudinary library
 
@@ -124,14 +124,8 @@ const ProductAdd = ({ resourceImages }: ProductAddProps) => {
                                     render={({ field, fieldState }) => (
                                         <Field data-invalid={fieldState.invalid}>
                                             <FieldLabel htmlFor="description">Mô tả</FieldLabel>
-                                            <Editor resourceImages={resourceImages}>
-                                                <OnChangePlugin
-                                                    {...field}
-                                                    onChange={(value) => {
-                                                        field.onChange(value);
-                                                    }}
-                                                />
-                                            </Editor>
+
+                                            <FullOptionEditor value={field.value} onChange={field.onChange} />
                                             {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                                         </Field>
                                     )}

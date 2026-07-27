@@ -40,7 +40,7 @@ import { SelectTypeImageEnum } from "@/types/image";
 
 type ControlImageProps = {
     children: ReactNode;
-    resourceImages: ResourceApiResponse | null;
+    resourceImages?: ResourceApiResponse | null;
 
     selectTypeImage: SelectTypeImageEnum;
     // Multiple selected file
