@@ -181,6 +181,174 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** GET /api/inventory/transactions?productId=1&page=1&limit=20 */
+        get: operations["InventoryController_getTransactions"];
+        put?: never;
+        post: operations["InventoryController_createTransaction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/transactions/{id}/reverse": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * PATCH /api/inventory/transactions/:id/reverse
+         *     Đảo ngược / huỷ một giao dịch
+         */
+        patch: operations["InventoryController_reverseTransaction"];
+        trace?: never;
+    };
+    "/api/inventory/purchase-orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InventoryController_createPurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/purchase-orders/{id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * POST /api/inventory/purchase-orders/:id/receive
+         *     Nhận hàng vào kho theo từng dòng
+         *
+         *     Body mẫu:
+         *     {
+         *       "items": [
+         *         { "itemId": 1, "quantityReceived": 80 },
+         *         { "itemId": 2, "quantityReceived": 50 }
+         *       ],
+         *       "note": "Xe hàng về lúc 9h sáng"
+         *     }
+         */
+        post: operations["InventoryController_receivePurchaseOrder"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/transfers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InventoryController_createTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/transfers/{id}/ship": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** POST /api/inventory/transfers/:id/ship — Xuất hàng khỏi kho nguồn */
+        post: operations["InventoryController_shipTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/transfers/{id}/receive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** POST /api/inventory/transfers/:id/receive — Kho đích xác nhận nhận hàng */
+        post: operations["InventoryController_receiveTransfer"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/stocktakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["InventoryController_createStocktake"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/stocktakes/{id}/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * POST /api/inventory/stocktakes/:id/complete
+         *     Hoàn thành kiểm kê → tự động điều chỉnh tồn kho
+         */
+        post: operations["InventoryController_completeStocktake"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/product-variants": {
         parameters: {
             query?: never;
@@ -581,14 +749,14 @@ export interface paths {
         patch: operations["ProductImageController_update"];
         trace?: never;
     };
-    "/shop-location": {
+    "/api/shop-location": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["ShopLocationController_findAll"];
+        get: operations["ShopLocationController_findShops"];
         put?: never;
         post: operations["ShopLocationController_create"];
         delete?: never;
@@ -597,7 +765,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/shop-location/{id}": {
+    "/api/shop-location/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -611,6 +779,54 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["ShopLocationController_update"];
+        trace?: never;
+    };
+    "/api/shop-location/{id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["ShopLocationController_updateStatus"];
+        trace?: never;
+    };
+    "/api/shop-location/{id}/type": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["ShopLocationController_updateType"];
+        trace?: never;
+    };
+    "/api/shop-location/code/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["ShopLocationController_findByCode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/orders": {
@@ -925,7 +1141,7 @@ export interface components {
         User: {
             roles?: components["schemas"]["Role"][];
             id: number;
-            username: string;
+            username?: string;
             email: string;
             password: string;
             isAdmin: boolean;
@@ -1004,6 +1220,116 @@ export interface components {
             categoryId?: number;
             shopLocationId?: number;
             variants?: components["schemas"]["CreateProductVariantDto"][];
+        };
+        CreateTransactionDto: {
+            productId: number;
+            variantId?: number;
+            shopLocationId: number;
+            /** @enum {string} */
+            type: "purchase_in" | "return_in" | "transfer_in" | "adjustment_in" | "production_in" | "sale_out" | "return_out" | "transfer_out" | "adjustment_out" | "damage_out" | "sample_out" | "reserve" | "unreserve" | "stocktake";
+            /**
+             * @description Số lượng - LUÔN nhập số dương
+             *     Service sẽ tự đổi dấu âm cho giao dịch xuất hàng
+             */
+            quantity: number;
+            unitPrice?: number;
+            referenceType?: string;
+            referenceId?: string;
+            referenceCode?: string;
+            partnerName?: string;
+            destinationShopId?: number;
+            note?: string;
+        };
+        CreatePurchaseOrderItemDto: {
+            productId: number;
+            variantId?: number;
+            quantityOrdered: number;
+            unitPrice: number;
+            discountAmount?: number;
+            note?: string;
+        };
+        CreatePurchaseOrderDto: {
+            supplierName: string;
+            supplierPhone?: string;
+            supplierAddress?: string;
+            shopLocationId: number;
+            shippingCost?: number;
+            taxAmount?: number;
+            expectedAt?: string;
+            note?: string;
+            items: components["schemas"]["CreatePurchaseOrderItemDto"][];
+        };
+        ReceiveItemDto: {
+            itemId: number;
+            quantityReceived: number;
+        };
+        ReceivePurchaseOrderDto: {
+            items: components["schemas"]["ReceiveItemDto"][];
+            note?: string;
+        };
+        CreateStockTransferItemDto: {
+            productId: number;
+            variantId?: number;
+            quantityRequested: number;
+            note?: string;
+        };
+        CreateStockTransferDto: {
+            fromShopId: number;
+            toShopId: number;
+            reason?: string;
+            expectedAt?: string;
+            note?: string;
+            items: components["schemas"]["CreateStockTransferItemDto"][];
+        };
+        CreateStocktakeItemDto: {
+            productId: number;
+            variantId?: number;
+            quantityActual: number;
+            note?: string;
+        };
+        CreateStocktakeDto: {
+            shopLocationId: number;
+            note?: string;
+            items: components["schemas"]["CreateStocktakeItemDto"][];
+        };
+        BulkCreateVariantDto: {
+            productId: number;
+            variants: components["schemas"]["CreateProductVariantDto"][];
+        };
+        /** @enum {string} */
+        VariantSortBy: "sortOrder" | "price" | "stockQuantity" | "createdAt";
+        UpdateProductVariantDto: Record<string, never>;
+        UpdateVariantPriceDto: {
+            price?: number;
+            salePrice?: number;
+            priceAdjustment?: number;
+        };
+        UpdateVariantStockDto: {
+            quantity: number;
+            note?: string;
+        };
+        VariantOrderItem: {
+            id: number;
+            sortOrder: number;
+        };
+        ReorderVariantsDto: {
+            items: components["schemas"]["VariantOrderItem"][];
+        };
+        CategoryMetadataDto: {
+            icon?: string;
+            color?: string;
+            /** Format: uri */
+            bannerUrl?: string;
+            isFeatured?: boolean;
+            seoTitle?: string;
+            seoDescription?: string;
+        };
+        CreateCategoryDto: {
+            /** @description Tên danh mục */
+            name: string;
+            parentId?: number;
+            description?: string;
+            metadata?: components["schemas"]["CategoryMetadataDto"];
         };
         Category: {
             id: number;
@@ -1121,10 +1447,41 @@ export interface components {
             /** Format: date-time */
             deletedAt: string;
         };
+        UpdateCategoryDto: Record<string, never>;
+        CreateProductImageDto: Record<string, never>;
+        UpdateProductImageDto: Record<string, never>;
+        CreateShopLocationDto: {
+            name: string;
+            code: string;
+            /** @enum {string} */
+            type: "main_warehouse" | "branch" | "pickup_point" | "partner";
+            /** @enum {string} */
+            status: "active" | "inactive" | "temporarily_closed";
+            streetAddress: string;
+            ward: string;
+            district: string;
+            city: string;
+            cityCode?: string;
+            latitude?: number;
+            longitude?: number;
+            phone?: string;
+            email?: string;
+            maxDeliveryRadius?: number;
+            supportsDelivery?: boolean;
+            supportsPickup?: boolean;
+        };
         /** @enum {string} */
         ShopType: "main_warehouse" | "branch" | "pickup_point" | "partner";
         /** @enum {string} */
         ShopStatus: "active" | "inactive" | "temporarily_closed";
+        /** @enum {string} */
+        ShopSortBy: "name" | "openTime" | "createdAt";
+        /** @enum {string} */
+        OrderStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+        /** @enum {string} */
+        PaymentStatus: "unpaid" | "partially_paid" | "paid" | "refunding" | "refunded";
+        /** @enum {string} */
+        OrderChannel: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";
         ShopLocation: {
             type?: components["schemas"]["ShopType"];
             status?: components["schemas"]["ShopStatus"];
@@ -1157,86 +1514,6 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
-        InventoryStock: {
-            id: number;
-            productId: number;
-            product: components["schemas"]["Product"];
-            variantId?: number;
-            variant?: components["schemas"]["ProductVariant"];
-            shopLocationId?: number;
-            shopLocation?: components["schemas"]["ShopLocation"];
-            quantityOnHand: number;
-            /** @description Số lượng đang giữ cho đơn hàng chờ xử lý */
-            quantityReserved: number;
-            /** @description Số lượng đang trên đường về (đã đặt NCC nhưng chưa nhận) */
-            quantityIncoming: number;
-            lowStockThreshold: number;
-            maxStockLevel: number;
-            averageCostPrice: number;
-            /** @description Tổng giá trị tồn kho = quantityOnHand × averageCostPrice */
-            totalInventoryValue: number;
-            isLowStock: boolean;
-            isOutOfStock: boolean;
-            lastTransactionId: number;
-            /** Format: date-time */
-            lastReceivedAt: string;
-            /** Format: date-time */
-            lastSoldAt: string;
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
-        BulkCreateVariantDto: {
-            productId: number;
-            variants: components["schemas"]["CreateProductVariantDto"][];
-        };
-        /** @enum {string} */
-        VariantSortBy: "sortOrder" | "price" | "stockQuantity" | "createdAt";
-        UpdateProductVariantDto: Record<string, never>;
-        UpdateVariantPriceDto: {
-            price?: number;
-            salePrice?: number;
-            priceAdjustment?: number;
-        };
-        UpdateVariantStockDto: {
-            quantity: number;
-            note?: string;
-        };
-        VariantOrderItem: {
-            id: number;
-            sortOrder: number;
-        };
-        ReorderVariantsDto: {
-            items: components["schemas"]["VariantOrderItem"][];
-        };
-        CategoryMetadataDto: {
-            icon?: string;
-            color?: string;
-            /** Format: uri */
-            bannerUrl?: string;
-            isFeatured?: boolean;
-            seoTitle?: string;
-            seoDescription?: string;
-        };
-        CreateCategoryDto: {
-            /** @description Tên danh mục */
-            name: string;
-            parentId?: number;
-            description?: string;
-            metadata?: components["schemas"]["CategoryMetadataDto"];
-        };
-        UpdateCategoryDto: Record<string, never>;
-        CreateProductImageDto: Record<string, never>;
-        UpdateProductImageDto: Record<string, never>;
-        CreateShopLocationDto: Record<string, never>;
-        UpdateShopLocationDto: Record<string, never>;
-        /** @enum {string} */
-        OrderStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
-        /** @enum {string} */
-        PaymentStatus: "unpaid" | "partially_paid" | "paid" | "refunding" | "refunded";
-        /** @enum {string} */
-        OrderChannel: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";
         /** @enum {string} */
         OrderItemStatus: "active" | "cancelled" | "returned";
         OrderStatusHistory: {
@@ -1825,6 +2102,214 @@ export interface operations {
             };
             header?: never;
             path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_getTransactions: {
+        parameters: {
+            query?: {
+                productId?: number;
+                shopLocationId?: number;
+                type?: "purchase_in" | "return_in" | "transfer_in" | "adjustment_in" | "production_in" | "sale_out" | "return_out" | "transfer_out" | "adjustment_out" | "damage_out" | "sample_out" | "reserve" | "unreserve" | "stocktake";
+                fromDate?: string;
+                toDate?: string;
+                page?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_createTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateTransactionDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_reverseTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_createPurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePurchaseOrderDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_receivePurchaseOrder: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReceivePurchaseOrderDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_createTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStockTransferDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_shipTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_receiveTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_createStocktake: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStocktakeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    InventoryController_completeStocktake: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -2462,9 +2947,20 @@ export interface operations {
             };
         };
     };
-    ShopLocationController_findAll: {
+    ShopLocationController_findShops: {
         parameters: {
-            query?: never;
+            query?: {
+                type?: components["schemas"]["ShopType"];
+                status?: components["schemas"]["ShopStatus"];
+                sortBy?: components["schemas"]["ShopSortBy"];
+                shopId?: number;
+                name?: string;
+                streetAddress?: string;
+                ward?: string;
+                district?: string;
+                city?: string;
+                sortOrder?: "ASC" | "DESC";
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -2475,9 +2971,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": string;
-                };
+                content?: never;
             };
         };
     };
@@ -2498,9 +2992,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": string;
-                };
+                content?: never;
             };
         };
     };
@@ -2509,7 +3001,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
@@ -2519,9 +3011,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": string;
-                };
+                content?: never;
             };
         };
     };
@@ -2530,7 +3020,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
@@ -2540,9 +3030,7 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": string;
-                };
+                content?: never;
             };
         };
     };
@@ -2551,13 +3039,13 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["UpdateShopLocationDto"];
+                "application/json": components["schemas"]["CreateShopLocationDto"];
             };
         };
         responses: {
@@ -2565,9 +3053,64 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content: {
-                    "application/json": string;
+                content?: never;
+            };
+        };
+    };
+    ShopLocationController_updateStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
                 };
+                content?: never;
+            };
+        };
+    };
+    ShopLocationController_updateType: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ShopLocationController_findByCode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

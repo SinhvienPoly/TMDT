@@ -1555,7 +1555,7 @@
         ]
       }
     },
-    "/shop-location": {
+    "/api/shop-location": {
       "post": {
         "operationId": "ShopLocationController_create",
         "parameters": [],
@@ -1571,14 +1571,7 @@
         },
         "responses": {
           "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "tags": [
@@ -1586,18 +1579,96 @@
         ]
       },
       "get": {
-        "operationId": "ShopLocationController_findAll",
-        "parameters": [],
+        "operationId": "ShopLocationController_findShops",
+        "parameters": [
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ShopType"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ShopStatus"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/ShopSortBy"
+            }
+          },
+          {
+            "name": "shopId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "streetAddress",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ward",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "district",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "city",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ASC",
+                "DESC"
+              ]
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "tags": [
@@ -1605,36 +1676,8 @@
         ]
       }
     },
-    "/shop-location/{id}": {
-      "get": {
-        "operationId": "ShopLocationController_findOne",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "ShopLocation"
-        ]
-      },
-      "patch": {
+    "/api/shop-location/{id}": {
+      "put": {
         "operationId": "ShopLocationController_update",
         "parameters": [
           {
@@ -1642,7 +1685,7 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "number"
             }
           }
         ],
@@ -1651,21 +1694,35 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateShopLocationDto"
+                "$ref": "#/components/schemas/CreateShopLocationDto"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
+            "description": ""
+          }
+        },
+        "tags": [
+          "ShopLocation"
+        ]
+      },
+      "get": {
+        "operationId": "ShopLocationController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
             }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
           }
         },
         "tags": [
@@ -1680,20 +1737,82 @@
             "required": true,
             "in": "path",
             "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "ShopLocation"
+        ]
+      }
+    },
+    "/api/shop-location/{id}/status": {
+      "patch": {
+        "operationId": "ShopLocationController_updateStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "ShopLocation"
+        ]
+      }
+    },
+    "/api/shop-location/{id}/type": {
+      "patch": {
+        "operationId": "ShopLocationController_updateType",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "ShopLocation"
+        ]
+      }
+    },
+    "/api/shop-location/code/{code}": {
+      "get": {
+        "operationId": "ShopLocationController_findByCode",
+        "parameters": [
+          {
+            "name": "code",
+            "required": true,
+            "in": "path",
+            "schema": {
               "type": "string"
             }
           }
         ],
         "responses": {
           "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "string"
-                }
-              }
-            }
+            "description": ""
           }
         },
         "tags": [
@@ -3472,11 +3591,102 @@
       },
       "CreateShopLocationDto": {
         "type": "object",
-        "properties": {}
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "main_warehouse",
+              "branch",
+              "pickup_point",
+              "partner"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "inactive",
+              "temporarily_closed"
+            ],
+            "type": "string"
+          },
+          "streetAddress": {
+            "type": "string"
+          },
+          "ward": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "cityCode": {
+            "type": "string"
+          },
+          "latitude": {
+            "type": "number"
+          },
+          "longitude": {
+            "type": "number"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "maxDeliveryRadius": {
+            "type": "number"
+          },
+          "supportsDelivery": {
+            "type": "boolean"
+          },
+          "supportsPickup": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "name",
+          "code",
+          "type",
+          "status",
+          "streetAddress",
+          "ward",
+          "district",
+          "city"
+        ]
       },
-      "UpdateShopLocationDto": {
-        "type": "object",
-        "properties": {}
+      "ShopType": {
+        "type": "string",
+        "enum": [
+          "main_warehouse",
+          "branch",
+          "pickup_point",
+          "partner"
+        ]
+      },
+      "ShopStatus": {
+        "type": "string",
+        "enum": [
+          "active",
+          "inactive",
+          "temporarily_closed"
+        ]
+      },
+      "ShopSortBy": {
+        "type": "string",
+        "enum": [
+          "name",
+          "openTime",
+          "createdAt"
+        ]
       },
       "OrderStatus": {
         "type": "string",
@@ -3513,23 +3723,6 @@
           "phone",
           "zalo",
           "facebook"
-        ]
-      },
-      "ShopType": {
-        "type": "string",
-        "enum": [
-          "main_warehouse",
-          "branch",
-          "pickup_point",
-          "partner"
-        ]
-      },
-      "ShopStatus": {
-        "type": "string",
-        "enum": [
-          "active",
-          "inactive",
-          "temporarily_closed"
         ]
       },
       "ShopLocation": {
