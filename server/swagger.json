@@ -390,6 +390,318 @@
         ]
       }
     },
+    "/api/inventory/transactions": {
+      "post": {
+        "operationId": "InventoryController_createTransaction",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Inventory"
+        ]
+      },
+      "get": {
+        "operationId": "InventoryController_getTransactions",
+        "parameters": [
+          {
+            "name": "productId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "shopLocationId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "purchase_in",
+                "return_in",
+                "transfer_in",
+                "adjustment_in",
+                "production_in",
+                "sale_out",
+                "return_out",
+                "transfer_out",
+                "adjustment_out",
+                "damage_out",
+                "sample_out",
+                "reserve",
+                "unreserve",
+                "stocktake"
+              ]
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "GET /api/inventory/transactions?productId=1&page=1&limit=20",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/transactions/{id}/reverse": {
+      "patch": {
+        "operationId": "InventoryController_reverseTransaction",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "PATCH /api/inventory/transactions/:id/reverse\nĐảo ngược / huỷ một giao dịch",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/purchase-orders": {
+      "post": {
+        "operationId": "InventoryController_createPurchaseOrder",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePurchaseOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/purchase-orders/{id}/receive": {
+      "post": {
+        "operationId": "InventoryController_receivePurchaseOrder",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReceivePurchaseOrderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/inventory/purchase-orders/:id/receive\nNhận hàng vào kho theo từng dòng\n\nBody mẫu:\n{\n  \"items\": [\n    { \"itemId\": 1, \"quantityReceived\": 80 },\n    { \"itemId\": 2, \"quantityReceived\": 50 }\n  ],\n  \"note\": \"Xe hàng về lúc 9h sáng\"\n}",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/transfers": {
+      "post": {
+        "operationId": "InventoryController_createTransfer",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStockTransferDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/transfers/{id}/ship": {
+      "post": {
+        "operationId": "InventoryController_shipTransfer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/inventory/transfers/:id/ship — Xuất hàng khỏi kho nguồn",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/transfers/{id}/receive": {
+      "post": {
+        "operationId": "InventoryController_receiveTransfer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/inventory/transfers/:id/receive — Kho đích xác nhận nhận hàng",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/stocktakes": {
+      "post": {
+        "operationId": "InventoryController_createStocktake",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateStocktakeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
+    "/api/inventory/stocktakes/{id}/complete": {
+      "post": {
+        "operationId": "InventoryController_completeStocktake",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "POST /api/inventory/stocktakes/:id/complete\nHoàn thành kiểm kê → tự động điều chỉnh tồn kho",
+        "tags": [
+          "Inventory"
+        ]
+      }
+    },
     "/api/product-variants": {
       "post": {
         "operationId": "ProductVariantController_create",
@@ -2026,7 +2338,6 @@
         },
         "required": [
           "id",
-          "username",
           "email",
           "password",
           "isAdmin",
@@ -2296,6 +2607,424 @@
         "required": [
           "name",
           "price"
+        ]
+      },
+      "CreateTransactionDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "variantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "shopLocationId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "purchase_in",
+              "return_in",
+              "transfer_in",
+              "adjustment_in",
+              "production_in",
+              "sale_out",
+              "return_out",
+              "transfer_out",
+              "adjustment_out",
+              "damage_out",
+              "sample_out",
+              "reserve",
+              "unreserve",
+              "stocktake"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "description": "Số lượng - LUÔN nhập số dương\nService sẽ tự đổi dấu âm cho giao dịch xuất hàng",
+            "minimum": 1
+          },
+          "unitPrice": {
+            "type": "number",
+            "minimum": 0
+          },
+          "referenceType": {
+            "type": "string"
+          },
+          "referenceId": {
+            "type": "string"
+          },
+          "referenceCode": {
+            "type": "string"
+          },
+          "partnerName": {
+            "type": "string"
+          },
+          "destinationShopId": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "shopLocationId",
+          "type",
+          "quantity"
+        ]
+      },
+      "CreatePurchaseOrderItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "variantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantityOrdered": {
+            "type": "number",
+            "minimum": 1
+          },
+          "unitPrice": {
+            "type": "number",
+            "minimum": 0
+          },
+          "discountAmount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "quantityOrdered",
+          "unitPrice"
+        ]
+      },
+      "CreatePurchaseOrderDto": {
+        "type": "object",
+        "properties": {
+          "supplierName": {
+            "type": "string"
+          },
+          "supplierPhone": {
+            "type": "string"
+          },
+          "supplierAddress": {
+            "type": "string"
+          },
+          "shopLocationId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "shippingCost": {
+            "type": "number",
+            "minimum": 0
+          },
+          "taxAmount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "expectedAt": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreatePurchaseOrderItemDto"
+            }
+          }
+        },
+        "required": [
+          "supplierName",
+          "shopLocationId",
+          "items"
+        ]
+      },
+      "ReceiveItemDto": {
+        "type": "object",
+        "properties": {
+          "itemId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantityReceived": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "itemId",
+          "quantityReceived"
+        ]
+      },
+      "ReceivePurchaseOrderDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceiveItemDto"
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CreateStockTransferItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "variantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantityRequested": {
+            "type": "number",
+            "minimum": 1
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "quantityRequested"
+        ]
+      },
+      "CreateStockTransferDto": {
+        "type": "object",
+        "properties": {
+          "fromShopId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "toShopId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expectedAt": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateStockTransferItemDto"
+            }
+          }
+        },
+        "required": [
+          "fromShopId",
+          "toShopId",
+          "items"
+        ]
+      },
+      "CreateStocktakeItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "variantId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "quantityActual": {
+            "type": "number",
+            "minimum": 0
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "quantityActual"
+        ]
+      },
+      "CreateStocktakeDto": {
+        "type": "object",
+        "properties": {
+          "shopLocationId": {
+            "type": "number",
+            "minimum": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateStocktakeItemDto"
+            }
+          }
+        },
+        "required": [
+          "shopLocationId",
+          "items"
+        ]
+      },
+      "BulkCreateVariantDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateProductVariantDto"
+            }
+          }
+        },
+        "required": [
+          "productId",
+          "variants"
+        ]
+      },
+      "VariantSortBy": {
+        "type": "string",
+        "enum": [
+          "sortOrder",
+          "price",
+          "stockQuantity",
+          "createdAt"
+        ]
+      },
+      "UpdateProductVariantDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateVariantPriceDto": {
+        "type": "object",
+        "properties": {
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "salePrice": {
+            "type": "number",
+            "minimum": 0
+          },
+          "priceAdjustment": {
+            "type": "number"
+          }
+        }
+      },
+      "UpdateVariantStockDto": {
+        "type": "object",
+        "properties": {
+          "quantity": {
+            "type": "number"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "quantity"
+        ]
+      },
+      "VariantOrderItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "sortOrder"
+        ]
+      },
+      "ReorderVariantsDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VariantOrderItem"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "CategoryMetadataDto": {
+        "type": "object",
+        "properties": {
+          "icon": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#?([0-9A-F]{3}|[0-9A-F]{4}|[0-9A-F]{6}|[0-9A-F]{8})$"
+          },
+          "bannerUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "isFeatured": {
+            "type": "boolean"
+          },
+          "seoTitle": {
+            "type": "string"
+          },
+          "seoDescription": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateCategoryDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Tên danh mục"
+          },
+          "parentId": {
+            "type": "number"
+          },
+          "description": {
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/CategoryMetadataDto"
+          }
+        },
+        "required": [
+          "name"
         ]
       },
       "Category": {
@@ -2729,6 +3458,63 @@
           "deletedAt"
         ]
       },
+      "UpdateCategoryDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateProductImageDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateProductImageDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateShopLocationDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "UpdateShopLocationDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "OrderStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "confirmed",
+          "processing",
+          "ready_to_ship",
+          "shipping",
+          "delivered",
+          "cancelled",
+          "return_requested",
+          "returning",
+          "returned",
+          "refunded"
+        ]
+      },
+      "PaymentStatus": {
+        "type": "string",
+        "enum": [
+          "unpaid",
+          "partially_paid",
+          "paid",
+          "refunding",
+          "refunded"
+        ]
+      },
+      "OrderChannel": {
+        "type": "string",
+        "enum": [
+          "website",
+          "mobile_app",
+          "pos",
+          "phone",
+          "zalo",
+          "facebook"
+        ]
+      },
       "ShopType": {
         "type": "string",
         "enum": [
@@ -2877,293 +3663,6 @@
           "tags",
           "createdAt",
           "updatedAt"
-        ]
-      },
-      "InventoryStock": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "productId": {
-            "type": "number"
-          },
-          "product": {
-            "$ref": "#/components/schemas/Product"
-          },
-          "variantId": {
-            "type": "number"
-          },
-          "variant": {
-            "$ref": "#/components/schemas/ProductVariant"
-          },
-          "shopLocationId": {
-            "type": "number"
-          },
-          "shopLocation": {
-            "$ref": "#/components/schemas/ShopLocation"
-          },
-          "quantityOnHand": {
-            "type": "number"
-          },
-          "quantityReserved": {
-            "type": "number",
-            "description": "Số lượng đang giữ cho đơn hàng chờ xử lý"
-          },
-          "quantityIncoming": {
-            "type": "number",
-            "description": "Số lượng đang trên đường về (đã đặt NCC nhưng chưa nhận)"
-          },
-          "lowStockThreshold": {
-            "type": "number"
-          },
-          "maxStockLevel": {
-            "type": "number"
-          },
-          "averageCostPrice": {
-            "type": "number"
-          },
-          "totalInventoryValue": {
-            "type": "number",
-            "description": "Tổng giá trị tồn kho = quantityOnHand × averageCostPrice"
-          },
-          "isLowStock": {
-            "type": "boolean"
-          },
-          "isOutOfStock": {
-            "type": "boolean"
-          },
-          "lastTransactionId": {
-            "type": "number"
-          },
-          "lastReceivedAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "lastSoldAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "createdAt": {
-            "format": "date-time",
-            "type": "string"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "productId",
-          "product",
-          "quantityOnHand",
-          "quantityReserved",
-          "quantityIncoming",
-          "lowStockThreshold",
-          "maxStockLevel",
-          "averageCostPrice",
-          "totalInventoryValue",
-          "isLowStock",
-          "isOutOfStock",
-          "lastTransactionId",
-          "lastReceivedAt",
-          "lastSoldAt",
-          "createdAt",
-          "updatedAt"
-        ]
-      },
-      "BulkCreateVariantDto": {
-        "type": "object",
-        "properties": {
-          "productId": {
-            "type": "number"
-          },
-          "variants": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CreateProductVariantDto"
-            }
-          }
-        },
-        "required": [
-          "productId",
-          "variants"
-        ]
-      },
-      "VariantSortBy": {
-        "type": "string",
-        "enum": [
-          "sortOrder",
-          "price",
-          "stockQuantity",
-          "createdAt"
-        ]
-      },
-      "UpdateProductVariantDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateVariantPriceDto": {
-        "type": "object",
-        "properties": {
-          "price": {
-            "type": "number",
-            "minimum": 0
-          },
-          "salePrice": {
-            "type": "number",
-            "minimum": 0
-          },
-          "priceAdjustment": {
-            "type": "number"
-          }
-        }
-      },
-      "UpdateVariantStockDto": {
-        "type": "object",
-        "properties": {
-          "quantity": {
-            "type": "number"
-          },
-          "note": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "quantity"
-        ]
-      },
-      "VariantOrderItem": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number"
-          },
-          "sortOrder": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "id",
-          "sortOrder"
-        ]
-      },
-      "ReorderVariantsDto": {
-        "type": "object",
-        "properties": {
-          "items": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/VariantOrderItem"
-            }
-          }
-        },
-        "required": [
-          "items"
-        ]
-      },
-      "CategoryMetadataDto": {
-        "type": "object",
-        "properties": {
-          "icon": {
-            "type": "string"
-          },
-          "color": {
-            "type": "string",
-            "pattern": "^#?([0-9A-F]{3}|[0-9A-F]{4}|[0-9A-F]{6}|[0-9A-F]{8})$"
-          },
-          "bannerUrl": {
-            "type": "string",
-            "format": "uri"
-          },
-          "isFeatured": {
-            "type": "boolean"
-          },
-          "seoTitle": {
-            "type": "string"
-          },
-          "seoDescription": {
-            "type": "string"
-          }
-        }
-      },
-      "CreateCategoryDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "description": "Tên danh mục"
-          },
-          "parentId": {
-            "type": "number"
-          },
-          "description": {
-            "type": "string"
-          },
-          "metadata": {
-            "$ref": "#/components/schemas/CategoryMetadataDto"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
-      "UpdateCategoryDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateProductImageDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateProductImageDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "CreateShopLocationDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "UpdateShopLocationDto": {
-        "type": "object",
-        "properties": {}
-      },
-      "OrderStatus": {
-        "type": "string",
-        "enum": [
-          "pending",
-          "confirmed",
-          "processing",
-          "ready_to_ship",
-          "shipping",
-          "delivered",
-          "cancelled",
-          "return_requested",
-          "returning",
-          "returned",
-          "refunded"
-        ]
-      },
-      "PaymentStatus": {
-        "type": "string",
-        "enum": [
-          "unpaid",
-          "partially_paid",
-          "paid",
-          "refunding",
-          "refunded"
-        ]
-      },
-      "OrderChannel": {
-        "type": "string",
-        "enum": [
-          "website",
-          "mobile_app",
-          "pos",
-          "phone",
-          "zalo",
-          "facebook"
         ]
       },
       "OrderItemStatus": {

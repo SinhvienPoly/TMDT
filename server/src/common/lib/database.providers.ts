@@ -14,6 +14,13 @@ import { OrderPayment } from 'order/entities/order-payment.entity';
 import { OrderReturn } from 'order/entities/order-return.entity';
 import { OrderReturnItem } from 'order/entities/order-return-item.entity';
 import { OrderStatusHistory } from 'order/entities/order-status-history.entity';
+import { InventoryTransaction } from 'inventory/dto/inventory-transaction.entity';
+import { PurchaseOrder } from 'inventory/entities/purchase-order.entity';
+import { PurchaseOrderItem } from 'inventory/entities/purchase-order-item.entity';
+import { StockTransfer } from 'inventory/entities/stock-transfer.entity';
+import { StockTransferItem } from 'inventory/entities/stock-transfer-item.entity';
+import { Stocktake } from 'inventory/entities/stocktake.entity';
+import { StocktakeItem } from 'inventory/entities/stocktake-item.entity';
 
 export const databaseProviders = [
   {
@@ -31,9 +38,16 @@ export const databaseProviders = [
           ProductVariant,
           Category,
           ProductImage,
-          InventoryStock,
           ShopLocation,
-
+          // Iventory
+          InventoryStock,
+          InventoryTransaction,
+          PurchaseOrder,
+          PurchaseOrderItem,
+          StockTransfer,
+          StockTransferItem,
+          Stocktake,
+          StocktakeItem,
           // Orders
           Order,
           OrderItem,
