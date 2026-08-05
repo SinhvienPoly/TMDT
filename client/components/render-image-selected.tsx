@@ -53,8 +53,8 @@ const RenderImageSelected = ({ data, setState }: RenderImageSelectedProps) => {
                             "overflow-hidden w-full h-full relative",
                             "border border-primary/30 rounded pt-1",
                             {
-                                "": breakpoints !== 0,
-                                "": breakpoints === 0,
+                                // "": breakpoints !== 0,
+                                // "": breakpoints === 0,
                             },
                         )}
                         key={index}

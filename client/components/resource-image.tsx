@@ -173,7 +173,7 @@ const ResourceImage = ({
                 </AlertDialogContent>
             </AlertDialog>
 
-            {selectTypeImage === SelectTypeImageEnum.MULTIPLE && (
+            {selectTypeImage === SelectTypeImageEnum.MULTIPLE ? (
                 <FieldGroup className="relative">
                     <div
                         className={cn("grid grid-cols-6", "gap-4 mt-4 mb-8", {
@@ -229,8 +229,7 @@ const ResourceImage = ({
                         )}
                     </div>
                 </FieldGroup>
-            )}
-            {SelectTypeImageEnum.ONLY && (
+            ) : (
                 <FieldGroup className="relative">
                     <div
                         className={cn("grid grid-cols-6", "gap-4 mt-4 mb-8", {
@@ -287,7 +286,6 @@ const ResourceImage = ({
                     </div>
                 </FieldGroup>
             )}
-            {parseInt(resourceImages?.resources?.length.toString()) === 0 && <h2>Không có ảnh nảo</h2>}
         </div>
     );
 };

@@ -131,6 +131,7 @@ const ProductAdd = ({ resourceImages }: ProductAddProps) => {
                                     )}
                                 />
 
+                                {/* Thêm ảnh  */}
                                 <Field id="images" data-invalid={"images"} className="relative">
                                     <FieldLabel htmlFor="images">Phương tiện</FieldLabel>
 
