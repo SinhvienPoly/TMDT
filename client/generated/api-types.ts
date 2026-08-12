@@ -773,12 +773,12 @@ export interface paths {
             cookie?: never;
         };
         get: operations["ShopLocationController_findOne"];
-        put?: never;
+        put: operations["ShopLocationController_update"];
         post?: never;
         delete: operations["ShopLocationController_remove"];
         options?: never;
         head?: never;
-        patch: operations["ShopLocationController_update"];
+        patch?: never;
         trace?: never;
     };
     "/api/shop-location/{id}/status": {
@@ -1163,14 +1163,7 @@ export interface components {
         CreateProductVariantDto: {
             sku?: string;
             productId?: number;
-            color?: string;
-            colorHex?: string;
-            size?: string;
-            material?: string;
-            attributes?: {
-                [key: string]: string;
-            };
-            displayName?: string;
+            combo?: Record<string, never>[];
             barcode?: string;
             price?: number;
             salePrice?: number;
@@ -1226,7 +1219,21 @@ export interface components {
             variantId?: number;
             shopLocationId: number;
             /** @enum {string} */
-            type: "purchase_in" | "return_in" | "transfer_in" | "adjustment_in" | "production_in" | "sale_out" | "return_out" | "transfer_out" | "adjustment_out" | "damage_out" | "sample_out" | "reserve" | "unreserve" | "stocktake";
+            type:
+                | "purchase_in"
+                | "return_in"
+                | "transfer_in"
+                | "adjustment_in"
+                | "production_in"
+                | "sale_out"
+                | "return_out"
+                | "transfer_out"
+                | "adjustment_out"
+                | "damage_out"
+                | "sample_out"
+                | "reserve"
+                | "unreserve"
+                | "stocktake";
             /**
              * @description Số lượng - LUÔN nhập số dương
              *     Service sẽ tự đổi dấu âm cho giao dịch xuất hàng
@@ -1294,6 +1301,7 @@ export interface components {
         };
         BulkCreateVariantDto: {
             productId: number;
+            sku: string;
             variants: components["schemas"]["CreateProductVariantDto"][];
         };
         /** @enum {string} */
@@ -1350,14 +1358,7 @@ export interface components {
         };
         ProductVariant: {
             id: number;
-            color: string;
-            colorHex: string;
-            size: string;
-            material: string;
-            attributes: {
-                [key: string]: string;
-            };
-            displayName: string;
+            combo: { option: string; value: string | number }[];
             sku?: string;
             barcode: string;
             price: number;
@@ -1477,7 +1478,18 @@ export interface components {
         /** @enum {string} */
         ShopSortBy: "name" | "openTime" | "createdAt";
         /** @enum {string} */
-        OrderStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+        OrderStatus:
+            | "pending"
+            | "confirmed"
+            | "processing"
+            | "ready_to_ship"
+            | "shipping"
+            | "delivered"
+            | "cancelled"
+            | "return_requested"
+            | "returning"
+            | "returned"
+            | "refunded";
         /** @enum {string} */
         PaymentStatus: "unpaid" | "partially_paid" | "paid" | "refunding" | "refunded";
         /** @enum {string} */
@@ -1522,7 +1534,19 @@ export interface components {
             orderId: number;
             order: components["schemas"]["Order"];
             /** @enum {string|null} */
-            toStatus: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded" | null;
+            toStatus:
+                | "pending"
+                | "confirmed"
+                | "processing"
+                | "ready_to_ship"
+                | "shipping"
+                | "delivered"
+                | "cancelled"
+                | "return_requested"
+                | "returning"
+                | "returned"
+                | "refunded"
+                | null;
             reason: string;
             ipAddress: string;
             createdBy: number;
@@ -1534,7 +1558,16 @@ export interface components {
             createdAt: string;
         };
         /** @enum {string} */
-        PaymentMethod: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+        PaymentMethod:
+            | "cash"
+            | "cod"
+            | "bank_transfer"
+            | "momo"
+            | "zalo_pay"
+            | "vnpay"
+            | "vietqr"
+            | "credit_card"
+            | "installment";
         /** @enum {string} */
         PaymentTransactionStatus: "pending" | "success" | "failed" | "cancelled" | "refunded";
         OrderPayment: {
@@ -1669,9 +1702,25 @@ export interface components {
         /** @enum {string} */
         ReturnItemCondition: "sealed" | "good" | "used" | "damaged" | "defective";
         /** @enum {string} */
-        ReturnStatus: "requested" | "reviewing" | "approved" | "rejected" | "received" | "refunding" | "completed" | "cancelled";
+        ReturnStatus:
+            | "requested"
+            | "reviewing"
+            | "approved"
+            | "rejected"
+            | "received"
+            | "refunding"
+            | "completed"
+            | "cancelled";
         /** @enum {string} */
-        ReturnReason: "wrong_item" | "damaged" | "defective" | "not_as_described" | "changed_mind" | "size_not_fit" | "late_delivery" | "other";
+        ReturnReason:
+            | "wrong_item"
+            | "damaged"
+            | "defective"
+            | "not_as_described"
+            | "changed_mind"
+            | "size_not_fit"
+            | "late_delivery"
+            | "other";
         /** @enum {string} */
         RefundMethod: "original_payment" | "bank_transfer" | "store_credit" | "cash";
         OrderReturnItem: {
@@ -1746,7 +1795,16 @@ export interface components {
             items: components["schemas"]["CreateOrderItemDto"][];
             shippingAddress: components["schemas"]["ShippingAddressDto"];
             /** @enum {string} */
-            paymentMethod: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+            paymentMethod:
+                | "cash"
+                | "cod"
+                | "bank_transfer"
+                | "momo"
+                | "zalo_pay"
+                | "vnpay"
+                | "vietqr"
+                | "credit_card"
+                | "installment";
             couponCode?: string;
             discountAmount?: number;
             customerNote?: string;
@@ -1761,7 +1819,18 @@ export interface components {
         };
         ChangeOrderStatusDto: {
             /** @enum {string} */
-            status: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+            status:
+                | "pending"
+                | "confirmed"
+                | "processing"
+                | "ready_to_ship"
+                | "shipping"
+                | "delivered"
+                | "cancelled"
+                | "return_requested"
+                | "returning"
+                | "returned"
+                | "refunded";
             reason?: string;
             createdBy?: number;
             createdByName?: string;
@@ -1772,7 +1841,16 @@ export interface components {
         };
         AddPaymentDto: {
             /** @enum {string} */
-            method: "cash" | "cod" | "bank_transfer" | "momo" | "zalo_pay" | "vnpay" | "vietqr" | "credit_card" | "installment";
+            method:
+                | "cash"
+                | "cod"
+                | "bank_transfer"
+                | "momo"
+                | "zalo_pay"
+                | "vnpay"
+                | "vietqr"
+                | "credit_card"
+                | "installment";
             amount: number;
             transactionRef?: string;
             bankTransactionId?: string;
@@ -2119,7 +2197,21 @@ export interface operations {
             query?: {
                 productId?: number;
                 shopLocationId?: number;
-                type?: "purchase_in" | "return_in" | "transfer_in" | "adjustment_in" | "production_in" | "sale_out" | "return_out" | "transfer_out" | "adjustment_out" | "damage_out" | "sample_out" | "reserve" | "unreserve" | "stocktake";
+                type?:
+                    | "purchase_in"
+                    | "return_in"
+                    | "transfer_in"
+                    | "adjustment_in"
+                    | "production_in"
+                    | "sale_out"
+                    | "return_out"
+                    | "transfer_out"
+                    | "adjustment_out"
+                    | "damage_out"
+                    | "sample_out"
+                    | "reserve"
+                    | "unreserve"
+                    | "stocktake";
                 fromDate?: string;
                 toDate?: string;
                 page?: number;
@@ -2327,8 +2419,6 @@ export interface operations {
             query?: {
                 sortBy?: components["schemas"]["VariantSortBy"];
                 productId?: number;
-                color?: string;
-                size?: string;
                 isActive?: boolean;
                 isDefault?: boolean;
                 inStock?: boolean;
@@ -3015,25 +3105,6 @@ export interface operations {
             };
         };
     };
-    ShopLocationController_remove: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
     ShopLocationController_update: {
         parameters: {
             query?: never;
@@ -3048,6 +3119,25 @@ export interface operations {
                 "application/json": components["schemas"]["CreateShopLocationDto"];
             };
         };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ShopLocationController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             200: {
                 headers: {
@@ -3117,7 +3207,18 @@ export interface operations {
     OrderController_findAll: {
         parameters: {
             query?: {
-                status?: "pending" | "confirmed" | "processing" | "ready_to_ship" | "shipping" | "delivered" | "cancelled" | "return_requested" | "returning" | "returned" | "refunded";
+                status?:
+                    | "pending"
+                    | "confirmed"
+                    | "processing"
+                    | "ready_to_ship"
+                    | "shipping"
+                    | "delivered"
+                    | "cancelled"
+                    | "return_requested"
+                    | "returning"
+                    | "returned"
+                    | "refunded";
                 customerId?: number;
                 shopLocationId?: number;
                 channel?: "website" | "mobile_app" | "pos" | "phone" | "zalo" | "facebook";

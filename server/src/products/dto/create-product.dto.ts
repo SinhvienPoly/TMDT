@@ -19,23 +19,12 @@ import { Type } from 'class-transformer';
 import { ProductStatus, ProductCondition } from '../entities/product.entity';
 import { ApiPropertyOptional } from '@nestjs/swagger';
 
+export interface VariantAttributes {
+  option: string;
+  value: string | number | boolean;
+}
+
 export class CreateProductVariantDto {
-  @IsOptional()
-  @IsString()
-  color?: string;
-
-  @IsOptional()
-  @IsString()
-  colorHex?: string;
-
-  @IsOptional()
-  @IsString()
-  size?: string;
-
-  @IsOptional()
-  @IsString()
-  material?: string;
-
   @IsOptional()
   @IsInt()
   @Min(0)
@@ -73,7 +62,7 @@ export class CreateProductVariantDto {
 
   @IsOptional()
   @IsObject()
-  attributes?: Record<string, string>;
+  combo?: VariantAttributes[];
 }
 
 export class CreateProductDto {

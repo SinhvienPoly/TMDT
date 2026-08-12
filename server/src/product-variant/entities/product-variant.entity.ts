@@ -11,7 +11,8 @@ import {
 import { Product } from 'products/entities/product.entity';
 
 export interface VariantAttributes {
-  [key: string]: string | number;
+  option: string;
+  value: string | number | boolean;
 }
 
 @Entity()
@@ -19,23 +20,8 @@ export class ProductVariant {
   @PrimaryGeneratedColumn()
   id!: number;
 
-  @Column({ type: 'varchar', length: 100, nullable: true })
-  color!: string;
-
-  @Column({ type: 'varchar', length: 10, nullable: true })
-  colorHex!: string;
-
-  @Column({ type: 'varchar', length: 50, nullable: true })
-  size!: string;
-
-  @Column({ type: 'varchar', length: 255, nullable: true })
-  material!: string;
-
-  @Column({ type: 'jsonb', nullable: true })
-  attributes!: Record<string, string>;
-
-  @Column({ type: 'varchar', length: 300, nullable: true })
-  displayName!: string;
+  @Column({ type: 'jsonb', nullable: true, comment: 'Thuộc tính tùy chỉnh' })
+  combo!: VariantAttributes[];
 
   @Column({ type: 'varchar', length: 150, nullable: true })
   sku?: string;
@@ -91,5 +77,10 @@ export class ProductVariant {
   }
   get isInStock(): boolean {
     return this.availableStock > 0;
+  }
+
+  get displayName(): string {
+    if (!this.combo || !Array.isArray(this.combo)) return '';
+    return this.combo.map((attr) => attr.value).join('/');
   }
 }

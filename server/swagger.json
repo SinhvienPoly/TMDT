@@ -745,22 +745,6 @@
             }
           },
           {
-            "name": "color",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "size",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
             "name": "isActive",
             "required": false,
             "in": "query",
@@ -2513,32 +2497,11 @@
           "productId": {
             "type": "number"
           },
-          "color": {
-            "type": "string",
-            "maxLength": 100
-          },
-          "colorHex": {
-            "type": "string",
-            "maxLength": 10,
-            "pattern": "^#[0-9A-Fa-f]{6}$"
-          },
-          "size": {
-            "type": "string",
-            "maxLength": 50
-          },
-          "material": {
-            "type": "string",
-            "maxLength": 255
-          },
-          "attributes": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
+          "combo": {
+            "type": "array",
+            "items": {
+              "type": "object"
             }
-          },
-          "displayName": {
-            "type": "string",
-            "maxLength": 300
           },
           "barcode": {
             "type": "string",
@@ -3016,6 +2979,9 @@
           "productId": {
             "type": "number"
           },
+          "sku": {
+            "type": "string"
+          },
           "variants": {
             "type": "array",
             "items": {
@@ -3025,6 +2991,7 @@
         },
         "required": [
           "productId",
+          "sku",
           "variants"
         ]
       },
@@ -3212,26 +3179,11 @@
           "id": {
             "type": "number"
           },
-          "color": {
-            "type": "string"
-          },
-          "colorHex": {
-            "type": "string"
-          },
-          "size": {
-            "type": "string"
-          },
-          "material": {
-            "type": "string"
-          },
-          "attributes": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
+          "combo": {
+            "type": "array",
+            "items": {
+              "type": "object"
             }
-          },
-          "displayName": {
-            "type": "string"
           },
           "sku": {
             "type": "string"
@@ -3286,12 +3238,7 @@
         },
         "required": [
           "id",
-          "color",
-          "colorHex",
-          "size",
-          "material",
-          "attributes",
-          "displayName",
+          "combo",
           "barcode",
           "price",
           "salePrice",

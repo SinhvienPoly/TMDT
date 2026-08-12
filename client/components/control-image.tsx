@@ -48,7 +48,7 @@ type ControlImageProps = {
     setImagesState?: Dispatch<SetStateAction<Set<string>>>;
 
     // Update value for data
-    updateValueForData?: (name: string, field: keyof { url: string }, value: string | number) => void;
+    updateValueForData?: (name: string, field: keyof { imageUrl: string }, value: string | number) => void;
     variantsForData?: string;
     //
 };

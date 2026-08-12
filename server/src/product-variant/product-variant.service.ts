@@ -16,7 +16,6 @@ import {
   ReorderVariantsDto,
   VariantQueryDto,
 } from './dto/create-product-variant.dto';
-import { generateRandom } from 'common/utils/generateRandomSku';
 import { DATA_SOURCE, PRODUCT_VARIANT_REPOSITORY } from 'common/const';
 
 @Injectable()
@@ -32,29 +31,36 @@ export class ProductVariantService {
   // ─── Tạo mới ─────────────────────────────────────────────────────────────
 
   async create(dto: CreateProductVariantDto): Promise<ProductVariant> {
+    const existingSku = await this.repo.findOne({
+      where: { sku: dto.sku },
+    });
+
+    if (existingSku) throw new ConflictException(`SKU "${dto.sku}" đã tồn tại`);
+
     this.validatePrice(dto.price, dto.salePrice);
 
     const variant = this.repo.create({
       ...dto,
-      sku: generateRandom('PROD-VAR'),
       stockQuantity: dto.stockQuantity ?? 0,
       sortOrder: dto.sortOrder ?? 0,
-      displayName: dto.displayName || this.buildDisplayName(dto),
     });
     return this.repo.save(variant);
   }
 
   async bulkCreate(dto: BulkCreateVariantDto): Promise<ProductVariant[]> {
+    const existingSku = await this.repo.findOne({
+      where: { sku: dto.sku },
+    });
+
+    if (existingSku) throw new ConflictException(`SKU "${dto.sku}" đã tồn tại`);
+
     return this.dataSource.transaction(async (manager) => {
       const variants = dto.variants.map((v, idx) =>
         manager.create(ProductVariant, {
           ...v,
-          sku: generateRandom('PROD-VAR'),
-
           productId: dto.productId,
           stockQuantity: v.stockQuantity ?? 0,
           sortOrder: v.sortOrder ?? idx,
-          displayName: v.displayName || this.buildDisplayName(v),
         }),
       );
       return manager.save(ProductVariant, variants);
@@ -66,8 +72,6 @@ export class ProductVariantService {
   async findAll(query: VariantQueryDto): Promise<ProductVariant[]> {
     const {
       productId,
-      color,
-      size,
       isActive,
       isDefault,
       inStock,
@@ -78,12 +82,6 @@ export class ProductVariantService {
     const qb = this.repo.createQueryBuilder('v');
 
     if (productId) qb.andWhere('v.productId = :productId', { productId });
-    if (color)
-      qb.andWhere('LOWER(v.color) LIKE :color', {
-        color: `%${color.toLowerCase()}%`,
-      });
-    if (size)
-      qb.andWhere('LOWER(v.size) = :size', { size: size.toLowerCase() });
     if (isActive !== undefined)
       qb.andWhere('v.isActive = :isActive', { isActive });
     if (isDefault !== undefined)
@@ -132,16 +130,15 @@ export class ProductVariantService {
   ): Promise<ProductVariant> {
     const variant = await this.findOne(id);
 
+    if (dto.sku && dto.sku !== variant.sku) {
+      await this.assertSkuUnique(dto.sku);
+    }
+
     const effectivePrice = dto.price ?? variant.price;
     const effectiveSalePrice = dto.salePrice ?? variant.salePrice;
     this.validatePrice(effectivePrice, effectiveSalePrice);
 
-    const displayName =
-      dto.displayName !== undefined
-        ? dto.displayName
-        : this.buildDisplayName({ ...variant, ...dto });
-
-    await this.repo.update(id, { ...dto, displayName });
+    await this.repo.update(id, { ...dto });
     return this.findOne(id);
   }
 
@@ -218,7 +215,6 @@ export class ProductVariantService {
       isDefault: false,
       stockQuantity: 0,
       reservedQuantity: 0,
-      displayName: `${original.displayName || ''} (bản sao)`.trim(),
     });
     return this.repo.save(cloned);
   }
@@ -272,8 +268,6 @@ export class ProductVariantService {
       priceRange: prices.length
         ? { min: Math.min(...prices), max: Math.max(...prices) }
         : null,
-      colors: [...new Set(variants.map((v) => v.color).filter(Boolean))],
-      sizes: [...new Set(variants.map((v) => v.size).filter(Boolean))],
     };
   }
 
@@ -288,10 +282,5 @@ export class ProductVariantService {
     if (price && salePrice && salePrice >= price) {
       throw new BadRequestException('Giá khuyến mãi phải nhỏ hơn giá gốc');
     }
-  }
-
-  private buildDisplayName(dto: Partial<CreateProductVariantDto>): string {
-    const parts = [dto.color, dto.size].filter(Boolean);
-    return parts.join(' / ') || 'Mặc định';
   }
 }

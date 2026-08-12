@@ -7,7 +7,7 @@ import { IoChevronDown } from "react-icons/io5";
 import { cn } from "@/lib/utils";
 import { useResponsive } from "@/hooks/use-responsive";
 import Link from "next/link";
-import { ADMIN_SIDEBAR_MENU_ITEMS, ANY_SETTINGS } from "@/const";
+import { ADMIN_SIDEBAR_MENU_ITEMS, ANY_SETTINGS } from "@/common/consts";
 
 type SidebarAdminProps = {
     isOpen: boolean;

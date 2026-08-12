@@ -18,6 +18,7 @@ import {
 import { ShopStatus, ShopType } from './entities/shop-location.entity';
 import { Roles } from 'common/decorators/roles.decorator';
 import { Role } from 'common/enums/role.enum';
+import { Public } from 'common/decorators/public.decorator';
 
 @Controller('api/shop-location')
 export class ShopLocationController {
@@ -72,21 +73,21 @@ export class ShopLocationController {
 
   // ─── Tìm kiếm ─────────────────────────────────────────────────────────────
 
-  @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR, Role.USER)
+  @Public()
   @Get()
   async findShops(@Query() query: ShopQueryDto) {
     const data = await this.shopLocationService.findShops(query);
     return { success: true, data };
   }
 
-  @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR, Role.USER)
+  @Public()
   @Get(':id')
   async findOne(@Param('id', ParseIntPipe) id: number) {
     const data = await this.shopLocationService.findOne(id);
     return { success: true, data };
   }
 
-  @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR, Role.USER)
+  @Public()
   @Get('code/:code')
   async findByCode(@Param('code') code: string) {
     const data = await this.shopLocationService.findByCode(code);

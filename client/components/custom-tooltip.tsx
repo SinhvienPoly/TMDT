@@ -14,7 +14,7 @@ const CustomTooltip = ({ children, content }: CustomTooltipProps) => {
                     {children}
                 </button>
             </TooltipTrigger>
-            <TooltipContent side="bottom" className="w-64">
+            <TooltipContent side="bottom" className="w-auto">
                 <p>{content}</p>
             </TooltipContent>
         </Tooltip>

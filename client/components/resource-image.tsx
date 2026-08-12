@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
 type ResourceImageProps = {
-    resourceImages: ResourceApiResponse;
+    resourceImages?: ResourceApiResponse;
 
     // Multiple selected file
     imageState?: Set<string>;
@@ -42,7 +42,7 @@ type ResourceImageProps = {
     selectTypeImage: SelectTypeImageEnum;
 
     // Update value for data
-    updateValueForData?: (variantName: string, field: keyof { url: string }, value: string | number) => void;
+    updateValueForData?: (variantName: string, field: keyof { imageUrl: string }, value: string | number) => void;
     variantsForData?: string;
 };
 
@@ -93,7 +93,7 @@ const ResourceImage = ({
         const newImageSelected = new Set(imageState);
 
         if (checked) {
-            updateValueForData!(variantsForData!, "url", url);
+            updateValueForData!(variantsForData!, "imageUrl", url);
             newImageSelected.add(url!);
         }
         setImagesState!(newImageSelected);

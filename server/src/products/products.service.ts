@@ -9,18 +9,9 @@ import { DataSource, EntityManager, Repository } from 'typeorm';
 
 import { ProductVariant } from 'product-variant/entities/product-variant.entity';
 import { Product, ProductStatus } from './entities/product.entity';
-// import { Inventory } from 'inventory/entities/inventory.entity';
-// import { UpdateProductDto } from './dto/update-product.dto';
-import {
-  CreateProductDto,
-  // CreateProductVariantDto,
-} from './dto/create-product.dto';
+import { CreateProductDto } from './dto/create-product.dto';
 
-import {
-  DATA_SOURCE,
-  PRODUCT_REPOSITORY,
-  // PRODUCT_VARIANT_REPOSITORY,
-} from 'common/const';
+import { DATA_SOURCE, PRODUCT_REPOSITORY } from 'common/const';
 import { generateRandom } from 'common/utils/generateRandomSku';
 import { InventoryStock } from 'inventory/entities/inventory-stock.entity';
 
@@ -88,7 +79,6 @@ export class ProductsService {
             ...variantDto,
             sku: generateRandom('PROD-VAR'),
             productId: saved.id,
-            displayName: this.buildVariantName(variantDto as ProductVariant),
           });
           await manager.save(ProductVariant, variant);
 
@@ -267,10 +257,5 @@ export class ProductsService {
       .trim()
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-');
-  }
-
-  private buildVariantName(variant: ProductVariant): string {
-    const parts = [variant.color, variant.size].filter(Boolean);
-    return parts.join(' / ') || 'Mặc định';
   }
 }

@@ -1,54 +1,42 @@
 "use client";
 
+import { useFormContext, UseFormSetValue } from "react-hook-form";
 import { useState, useMemo } from "react";
-import { UseFormSetValue } from "react-hook-form";
-import { ChevronRight } from "lucide-react";
-import { PiBracketsAngle } from "react-icons/pi";
+
 import { LiaAngleLeftSolid } from "react-icons/lia";
+import { PiBracketsAngle } from "react-icons/pi";
+import { ChevronRight } from "lucide-react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { CategoryEntity } from "@/generated/schemas";
 import { Input } from "@/components/ui/input";
-import { Category } from "@/types/category";
-import { AddProductFormData } from "@/schemas/schema";
-
-const DATA: Category[] = [
-    {
-        id: "p1",
-        label: "Pet Supplies",
-        children: [
-            {
-                id: "c1",
-                label: "Bird Supplies",
-                children: [
-                    { id: "sc1", label: "Bird Cages" },
-                    { id: "sc2", label: "Bird Seeds" },
-                ],
-            },
-            { id: "c2", label: "Pet Bowl Stands" },
-        ],
-    },
-];
+import { FormValues } from "./product-form/variant-type";
 
 type CustomSelectExtendProps = {
-    field: UseFormSetValue<AddProductFormData>;
+    categories?: CategoryEntity[];
 };
 
-const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
+const CustomSelectExtend = ({ categories }: CustomSelectExtendProps) => {
+    /*-------------- Form state ------------------------------------------*/
+    const form = useFormContext<FormValues>();
+    /*-------------- States------------------------------------------*/
     const [open, setOpen] = useState(false);
     const [searchValue, setSearchValue] = useState("");
     // State lưu trữ node gốc của nhánh đã chọn
-    const [selectedHierarchy, setSelectedHierarchy] = useState<Category | null>(null);
-    const [navStack, setNavStack] = useState<Category[]>([]);
+    const [selectedHierarchy, setSelectedHierarchy] = useState<CategoryEntity | null>(null);
+    const [navStack, setNavStack] = useState<CategoryEntity[]>([]);
+
+    /*-------------- Get values------------------------------------------*/
+    const categoryValues = form.getValues("categoryId");
 
     // 1. Hàm dựng lại cấu trúc cây chỉ cho nhánh được chọn (Recursive)
-    const buildNestedResult = (path: Category[]): Category => {
-        const build = (index: number): Category => {
+    const buildNestedResult = (path: CategoryEntity[]): CategoryEntity => {
+        const build = (index: number): CategoryEntity => {
             const current = path[index];
             return {
-                id: current.id,
-                label: current.label,
+                ...current,
                 // Nếu còn phần tử tiếp theo trong path, nó chính là con duy nhất được giữ lại
-                children: index < path.length - 1 ? [build(index + 1)] : undefined,
+                children: index < path.length - 1 ? [build(index + 1)] : undefined!,
             };
         };
         return build(0);
@@ -56,8 +44,12 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
 
     // 2. Phẳng hóa dữ liệu để Search (nhưng vẫn giữ vết path)
     const allFlatItems = useMemo(() => {
-        const flatten = (items: Category[], path: Category[] = []): { item: Category; path: Category[] }[] => {
-            let result: { item: Category; path: Category[] }[] = [];
+        const flatten = (
+            items: CategoryEntity[],
+            path: CategoryEntity[] = [],
+        ): { item: CategoryEntity; path: CategoryEntity[] }[] => {
+            let result: { item: CategoryEntity; path: CategoryEntity[] }[] = [];
+
             items.forEach((cat) => {
                 const currentPath = [...path, cat];
                 result.push({ item: cat, path: currentPath });
@@ -65,8 +57,8 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
             });
             return result;
         };
-        return flatten(DATA);
-    }, []);
+        return flatten(categories ?? []);
+    }, [categories]);
 
     // 3. Chuỗi hiển thị Input
     const displayString = useMemo(() => {
@@ -77,29 +69,28 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
         let current = selectedHierarchy;
         let parentLabel = "";
         while (current.children && current.children.length > 0) {
-            parentLabel = current.label;
+            parentLabel = current.name;
             current = current.children[0];
         }
-        return parentLabel ? `${current.label} - (${parentLabel})` : current.label;
+        return parentLabel ? `${current.name} - (${parentLabel})` : current.name;
     }, [selectedHierarchy, searchValue, open]);
 
     // 4. Lọc danh sách hiển thị
     const displayList = useMemo(() => {
         if (searchValue) {
-            return allFlatItems.filter((e) => e.item.label.toLowerCase().includes(searchValue.toLowerCase()));
+            return allFlatItems.filter((e) => e.item.name.toLowerCase().includes(searchValue.toLowerCase()));
         }
-        const currentLevel = navStack.length > 0 ? navStack[navStack.length - 1].children || [] : DATA;
-        return currentLevel.map((item) => ({ item, path: [...navStack, item] }));
-    }, [searchValue, navStack, allFlatItems]);
+        const currentLevel = navStack.length > 0 ? navStack[navStack.length - 1].children || [] : categories;
+        return currentLevel?.map((item) => ({ item, path: [...navStack, item] }));
+    }, [searchValue, navStack, allFlatItems, categories]);
 
-    const handleSelect = (entry: { item: Category; path: Category[] }) => {
+    const handleSelect = (entry: { item: CategoryEntity; path: CategoryEntity[] }) => {
         if (!searchValue && entry.item.children && entry.item.children.length > 0) {
             setNavStack(entry.path);
         } else {
             // Dựng lại cây lồng nhau (Nested) chỉ cho nhánh này
             const result = buildNestedResult(entry.path);
             setSelectedHierarchy(result);
-            field("categories", JSON.stringify(result));
 
             // console.log("Kết quả lồng nhau gửi đi:", result);
 
@@ -114,7 +105,6 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
                 <PopoverTrigger asChild>
                     <div className="relative group">
                         <Input
-                            {...field}
                             value={displayString}
                             onChange={(e) => {
                                 setSearchValue(e.target.value);
@@ -146,14 +136,14 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
                                     </button>
                                 )}
                                 <h3 className="text-sm font-bold text-slate-800">
-                                    {navStack.length > 0 ? navStack[navStack.length - 1].label : "Danh mục gốc"}
+                                    {navStack.length > 0 ? navStack[navStack.length - 1].name : "Danh mục gốc"}
                                 </h3>
                             </div>
                         </div>
                     )}
 
                     <div className="max-h-72 overflow-y-auto p-1">
-                        {displayList.map((entry) => (
+                        {displayList?.map((entry) => (
                             <div
                                 key={entry.item.id}
                                 onClick={() => handleSelect(entry)}
@@ -161,7 +151,7 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
                             >
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm text-slate-700 group-hover:text-blue-700">
-                                        {entry.item.label}
+                                        {entry.item.name}
                                     </span>
                                     {!searchValue && entry.item.children?.length ? (
                                         <ChevronRight size={16} className="text-slate-600" />
@@ -169,7 +159,7 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
                                 </div>
                                 {searchValue && entry.path.length > 1 && (
                                     <span className="text-[10px] text-slate-400 mt-1 italic">
-                                        {entry.path.map((p) => p.label).join(" > ")}
+                                        {entry.path.map((p) => p.name).join(" > ")}
                                     </span>
                                 )}
                             </div>
@@ -182,16 +172,6 @@ const CustomSelectExtend = ({ field }: CustomSelectExtendProps) => {
             <p className="text-xs text-primary/50 mt-1.5">
                 Xác định thêm siêu trường dữ liệu để cải thiện tìm kiếm, bộ lọc và bán hàng đa kênh
             </p>
-
-            {/* Debug: Xem Object lồng nhau */}
-            {/* <div className="mt-8 p-4 bg-slate-900 rounded-xl overflow-x-auto shadow-inner">
-                <p className="text-blue-400 text-[10px] font-mono mb-2 font-bold uppercase tracking-wider">
-                    Object lồng nhau (Nested Category):
-                </p>
-                <pre className="text-white text-[11px] font-mono leading-relaxed">
-                    {selectedHierarchy ? JSON.stringify(selectedHierarchy, null, 2) : "// Trống"}
-                </pre>
-            </div> */}
         </div>
     );
 };

@@ -101,7 +101,6 @@ export class OrderService {
           variantId: variant?.id ?? null!,
           productName: product.name,
           sku: variant?.sku ?? product.sku,
-          variantName: variant?.displayName ?? null!,
           imageUrl: variant?.imageUrl ?? null!,
           originalQuantity: itemDto.quantity,
           quantity: itemDto.quantity,

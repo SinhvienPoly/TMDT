@@ -81,7 +81,6 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
-
 }
 
 .dark {
@@ -131,6 +130,19 @@
 }
 
 /* Custom class */
+
+.rti--tag span {
+  color: #000;
+  border-color: var(--border);
+}
+
+.rti--tag button {
+  color: #000;
+}
+
+.rti--input {
+  color: #000;
+}
 
 .drag-image {
   max-width: 980px !important;

@@ -87,7 +87,10 @@ export class CategoryService {
 
   // 2. Lấy toàn bộ cấu trúc cây (Sử dụng Materialized Path cực nhanh)
   async findAllTree() {
-    return await this.categoryRepository.findTrees();
+    return await this.categoryRepository.find({
+      relations: ['children'],
+      order: { id: 'ASC' },
+    });
     // Kết quả trả về sẽ tự động đệ quy các lồng nhau trong trường 'children'
   }
 

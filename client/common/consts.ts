@@ -5,6 +5,101 @@ import { RiDiscountPercentFill } from "react-icons/ri";
 import { FaImage } from "react-icons/fa";
 import { SiSimpleanalytics } from "react-icons/si";
 
+import { ProductStatus, ProductCondition } from "./enums";
+
+export const PRODUCT_STATUS = [
+    {
+        label: "Hoạt động",
+
+        value: ProductStatus.ACTIVE,
+    },
+    {
+        label: "Sớm ra mắt",
+        value: ProductStatus.COMING_SOON,
+    },
+    {
+        label: "Ngừng bán",
+        value: ProductStatus.DISCONTINUED,
+    },
+    {
+        label: "Nháp",
+        value: ProductStatus.DRAFT,
+    },
+    {
+        label: "Hết hàng",
+        value: ProductStatus.OUT_OF_STOCK,
+    },
+];
+
+export const PRODUCT_CONDITION = [
+    {
+        label: "Hỏng",
+
+        value: ProductCondition.FAIR,
+    },
+    {
+        label: "Tốt",
+        value: ProductCondition.GOOD,
+    },
+    {
+        label: "Kiểu mới",
+        value: ProductCondition.LIKE_NEW,
+    },
+    {
+        label: "Mới",
+        value: ProductCondition.NEW,
+    },
+];
+
+export const BRAND = [
+    // Thời trang & Bán lẻ (Fashion & Retail)
+    "TokyoLife",
+    "Uniqlo",
+    "Zara",
+    "Nike",
+    "Adidas",
+    "Louis Vuitton",
+    "Chanel",
+    "Gucci",
+    "Canifa",
+    "H&M",
+
+    // Công nghệ (Tech)
+    "Apple",
+    "Samsung",
+    "Sony",
+    "Microsoft",
+    "Google",
+    "Xiaomi",
+    "LG",
+    "NVIDIA",
+    "Intel",
+    "Asus",
+
+    // Ô tô & Xe máy (Automotive)
+    "Tesla",
+    "Toyota",
+    "Honda",
+    "Mercedes-Benz",
+    "BMW",
+    "Hyundai",
+    "Ford",
+    "VinFast",
+    "Porsche",
+    "Audi",
+
+    // Tiêu dùng & F&B (Consumer & Food)
+    "Coca-Cola",
+    "Pepsi",
+    "Starbucks",
+    "McDonald's",
+    "KFC",
+    "Highlands Coffee",
+    "Nestlé",
+    "Unilever",
+    "Heineken",
+];
+
 export const GOOGLE_PLACES_LOCATION = [
     { id: "TP Hà Nội", name: "TP Hà Nội", population: 8718000, area: 3359.8, note: "" },
     { id: "TP Huế", name: "TP Huế", population: 1236393, area: 4947.1, note: "" },

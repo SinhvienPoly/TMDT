@@ -681,7 +681,6 @@ export class InventoryService {
       productId: s.productId,
       productName: s.product?.name,
       variantId: s.variantId,
-      variantName: s.variant?.displayName,
       shopName: s.shopLocation?.name,
       quantityOnHand: s.quantityOnHand,
       quantityAvailable: s.quantityAvailable,

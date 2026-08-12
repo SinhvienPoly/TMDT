@@ -8,7 +8,6 @@ import {
   ValidateNested,
   Min,
   MaxLength,
-  Matches,
   IsEnum,
 } from 'class-validator';
 import { Type } from 'class-transformer';
@@ -22,6 +21,11 @@ export enum VariantSortBy {
   CREATED_AT = 'createdAt',
 }
 
+export interface VariantAttributes {
+  option: string;
+  value: string | number | boolean;
+}
+
 export class CreateProductVariantDto {
   @IsOptional()
   @IsString()
@@ -33,36 +37,8 @@ export class CreateProductVariantDto {
   productId?: number;
 
   @IsOptional()
-  @IsString()
-  @MaxLength(100)
-  color?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(10)
-  @Matches(/^#[0-9A-Fa-f]{6}$/, {
-    message: 'colorHex phải là mã HEX hợp lệ (VD: #FFFFFF)',
-  })
-  colorHex?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(50)
-  size?: string;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(255)
-  material?: string;
-
-  @IsOptional()
   @IsObject()
-  attributes?: Record<string, string>;
-
-  @IsOptional()
-  @IsString()
-  @MaxLength(300)
-  displayName?: string;
+  combo?: VariantAttributes[];
 
   @IsOptional()
   @IsString()
@@ -124,6 +100,9 @@ export class BulkCreateVariantDto {
   @IsInt()
   productId!: number;
 
+  @IsString()
+  sku!: string;
+
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CreateProductVariantDto)
@@ -174,14 +153,6 @@ export class VariantQueryDto {
   @IsOptional()
   @IsInt()
   productId?: number;
-
-  @IsOptional()
-  @IsString()
-  color?: string;
-
-  @IsOptional()
-  @IsString()
-  size?: string;
 
   @IsOptional()
   @IsBoolean()
