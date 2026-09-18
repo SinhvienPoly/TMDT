@@ -182,7 +182,7 @@ const ResourceImage = ({
                         })}
                     >
                         {resourceImages ? (
-                            resourceImages?.resources.map((img) => (
+                            resourceImages?.resources?.map((img) => (
                                 <Field
                                     className={cn(
                                         "overflow-hidden w-full h-full relative",
@@ -238,7 +238,7 @@ const ResourceImage = ({
                         })}
                     >
                         {resourceImages ? (
-                            resourceImages?.resources.map((img) => (
+                            resourceImages?.resources?.map((img) => (
                                 <Field
                                     className={cn(
                                         "overflow-hidden w-full h-full relative",

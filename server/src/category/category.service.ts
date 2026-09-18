@@ -7,22 +7,6 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 
-const xlsxLib = XLSX as unknown as {
-  read: (
-    data: Buffer,
-    options: { type: 'buffer' },
-  ) => {
-    Sheets: Record<string, unknown>;
-    SheetNames: string[];
-  };
-  utils: {
-    sheet_to_json: (
-      sheet: unknown,
-      options: { defval: string },
-    ) => Array<Record<string, string | number | boolean | null | undefined>>;
-  };
-};
-
 import { normalizeCategoryImportRow } from './import-category.utils';
 import { CATEGORY_REPOSITORY, DATA_SOURCE } from 'common/const';
 import { UpdateCategoryDto } from './dto/update-category.dto';
@@ -33,6 +17,14 @@ import { slugify } from 'common/utils/slugify';
 interface UploadedCategoryFile {
   buffer: Buffer;
   originalname?: string;
+}
+
+export interface CategoryFilter {
+  search?: string;
+  page?: number;
+  limit?: number;
+  sortBy?: 'createdAt';
+  sortOrder?: 'ASC' | 'DESC';
 }
 
 @Injectable()
@@ -86,12 +78,30 @@ export class CategoryService {
   }
 
   // 2. Lấy toàn bộ cấu trúc cây (Sử dụng Materialized Path cực nhanh)
-  async findAllTree() {
-    return await this.categoryRepository.find({
-      relations: ['children'],
-      order: { id: 'ASC' },
-    });
+  async findAllTree(filter: CategoryFilter = {}) {
+    const {
+      search,
+      sortBy = 'name',
+      sortOrder = 'ASC',
+      page = 1,
+      limit = 20,
+    } = filter;
+
+    const qb = this.categoryRepository.createQueryBuilder('category');
+
+    if (search) {
+      qb.andWhere('(category.name ILIKE :s)', { s: `%${search}%` });
+    }
+
+    const total = await qb.getCount();
+    const data = await qb
+      .orderBy(`category.${sortBy}`, sortOrder)
+      .skip((page - 1) * limit)
+      .take(limit)
+      .getMany();
+
     // Kết quả trả về sẽ tự động đệ quy các lồng nhau trong trường 'children'
+    return { data, total, page, limit, totalPages: Math.ceil(total / limit) };
   }
 
   // 3. Lấy danh mục cụ thể và các con của nó
@@ -147,6 +157,24 @@ export class CategoryService {
   }
 
   async importFromFile(file: UploadedCategoryFile) {
+    const xlsxLib = XLSX as unknown as {
+      read: (
+        data: Buffer,
+        options: { type: 'buffer' },
+      ) => {
+        Sheets: Record<string, unknown>;
+        SheetNames: string[];
+      };
+      utils: {
+        sheet_to_json: (
+          sheet: unknown,
+          options: { defval: string },
+        ) => Array<
+          Record<string, string | number | boolean | null | undefined>
+        >;
+      };
+    };
+
     if (!file?.buffer) {
       throw new BadRequestException('Vui lòng upload file CSV hoặc Excel');
     }

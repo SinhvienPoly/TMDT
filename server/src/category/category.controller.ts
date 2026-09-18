@@ -11,10 +11,11 @@ import {
   Patch,
   UploadedFile,
   UseInterceptors,
+  Query,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 
-import { CategoryService } from './category.service';
+import { type CategoryFilter, CategoryService } from './category.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { Public } from 'common/decorators/public.decorator';
 import { UpdateCategoryDto } from './dto/update-category.dto';
@@ -33,56 +34,85 @@ export class CategoryController {
   @HttpCode(HttpStatus.OK)
   @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR)
   @Post()
-  create(@Body() createCategoryDto: CreateCategoryDto) {
-    return this.categoryService.create(createCategoryDto);
+  async create(@Body() createCategoryDto: CreateCategoryDto) {
+    const data = await this.categoryService.create(createCategoryDto);
+    return {
+      success: true,
+      message: 'Tạo thành công',
+      data,
+    };
   }
 
   @HttpCode(HttpStatus.OK)
   @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR)
   @Post('import')
   @UseInterceptors(FileInterceptor('file'))
-  importFromFile(@UploadedFile() file: UploadedCategoryFile) {
-    return this.categoryService.importFromFile(file);
+  async importFromFile(@UploadedFile() file: UploadedCategoryFile) {
+    return await this.categoryService.importFromFile(file);
   }
 
   @HttpCode(HttpStatus.OK)
   @Public()
   @Get()
-  findAll() {
-    return this.categoryService.findAllTree();
+  async findAll(@Query() query: CategoryFilter) {
+    const result = await this.categoryService.findAllTree(query);
+    return {
+      success: true,
+      ...result,
+    };
   }
 
   @HttpCode(HttpStatus.OK)
   @Public()
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.categoryService.findOneWithChildren(id);
+  async findOne(@Param('id', ParseIntPipe) id: number) {
+    const data = await this.categoryService.findOneWithChildren(id);
+    return {
+      success: true,
+      data,
+    };
   }
 
   @HttpCode(HttpStatus.OK)
   @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR)
   @Patch(':id')
-  update(
+  async update(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateCategoryDto: UpdateCategoryDto,
   ) {
-    return this.categoryService.updateMetadata(Number(id), updateCategoryDto);
+    const data = await this.categoryService.updateMetadata(
+      id,
+      updateCategoryDto,
+    );
+    return {
+      success: true,
+      data,
+      message: 'Cập nhật thành công',
+    };
   }
 
   @HttpCode(HttpStatus.OK)
   @Roles(Role.ADMIN, Role.MANAGER, Role.EDITOR)
   @Patch(':id/metadata')
-  updateMetadata(
+  async updateMetadata(
     @Param('id', ParseIntPipe) id: number,
     @Body() updateCategoryDto: UpdateCategoryDto,
   ) {
-    return this.categoryService.updateMetadata(id, updateCategoryDto);
+    const data = await this.categoryService.updateMetadata(
+      id,
+      updateCategoryDto,
+    );
+    return {
+      success: true,
+      data,
+      message: `Cập nhật metadata theo id:${id} thành công`,
+    };
   }
 
   @HttpCode(HttpStatus.OK)
   @Roles(Role.ADMIN, Role.MANAGER)
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.categoryService.remove(Number(id));
+  async remove(@Param('id', ParseIntPipe) id: number) {
+    return await this.categoryService.remove(id);
   }
 }

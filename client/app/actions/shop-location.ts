@@ -1,17 +1,33 @@
 import { ShopQueryDto } from "@/common/types";
 
 export const getShopLocations = async (query: ShopQueryDto) => {
-    const { name, shopId, city, district, streetAddress, ward, sortBy = "createdAt", sortOrder = "ASC" } = query;
+  try {
+    const {
+      name,
+      shopId,
+      city,
+      district,
+      streetAddress,
+      ward,
+      sortBy = "createdAt",
+      sortOrder = "ASC",
+    } = query;
 
     const response = await fetch(
-        `${process.env.API_URL}/shop-location?shopId=${shopId ?? ""}&name=${name ?? ""}&streetAddress=${streetAddress ?? ""}&city=${city ?? ""}&ward=${ward ?? ""}&district=${district ?? ""}&sortBy=${sortBy}&sortOrder=${sortOrder}`,
+      `${process.env.API_URL}/api/shop-location`,
 
-        {
-            method: "GET",
-            headers: { "Content-Type": "application/json" },
-        },
+      {
+        method: "GET",
+        headers: { "Content-Type": "application/json" },
+      },
     );
 
     const shopLocations = await response.json();
-    return shopLocations.data;
+
+    return shopLocations.data || [];
+  } catch (error) {
+    return error;
+  } finally {
+    return [];
+  }
 };

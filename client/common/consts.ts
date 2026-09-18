@@ -227,8 +227,9 @@ export const ADMIN_SIDEBAR_MENU_ITEMS = [
     {
         label: "Sản phẩm",
         icon: IoBook,
-        href: "products",
+        href: "#",
         submenu: [
+            { label: "Kho sản phẩm", href: "/admin/products" },
             { label: "Kho hàng", href: "/admin/products/inventory" },
             { label: "Đơn đặt hàng", href: "/admin/products/purchase-orders" },
             { label: "Thẻ quà tặng", href: "/admin/products/gift-cards" },
